@@ -1,2 +1,56 @@
 @import "tailwindcss";
 @source "../../../packages/ui/src";
+
+@font-face {
+  font-family: "Hind:Regular";
+  src: url("https://static.figma.com/font/Hind-Regular_1") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Hind:SemiBold";
+  src: url("https://static.figma.com/font/Hind-SemiBold_1") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Yatra One:Regular";
+  src: url("https://static.figma.com/font/YatraOne-Regular_1") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@theme {
+  --font-body: "Hind:Regular", sans-serif;
+  --font-label: "Hind:SemiBold", sans-serif;
+  --font-display: "Yatra One:Regular", Georgia, serif;
+  --color-paper: #f7f3e8;
+  --color-ink: #111;
+  --color-wine: #6b1522;
+  --color-gold: #f2b632;
+  --color-pink: #f0508f;
+  --color-teal: #3fb5a8;
+}
+
+@layer base {
+  :where(a, button, input, select, textarea, summary, [role="button"], [role="tab"]):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
