@@ -1,0 +1,40 @@
+.page {
+  --cream: #fff0cd;
+  --wine: #41191c;
+  --crimson: #81282e;
+  --gold: #ffc44a;
+  --focus: #9c2a33;
+
+  /* Space taken by the shared Navbar, which is fixed over the page. */
+  --navbar-clearance: 3rem;
+  --gutter: clamp(16px, 4vw, 64px);
+  --content-max: 1680px;
+
+  --radius: 8px;
+  --radius-pill: 999px;
+  --tap-size: 44px;
+  --text-label: 11px;
+  --text-small: 14px;
+  --text-body: 16px;
+
+  color: var(--wine);
+  font-family: var(--events-body), sans-serif;
+  /* The site background, which the shared footer fades in from. */
+  background: #f5e6c4;
+}
+
+.page :is(button, a) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.page :is(button, a, input):focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* The Navbar grows at the same (Tailwind sm) breakpoint. */
+@media (min-width: 40rem) {
+  .page {
+    --navbar-clearance: 4rem;
+  }
+}
