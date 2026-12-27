@@ -1,0 +1,84 @@
+/* Every measurement follows --poster-width, which the stage sets. */
+.poster {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  width: var(--poster-width);
+  aspect-ratio: 230 / 336;
+  padding: calc(var(--poster-width) * 0.07);
+  overflow: hidden;
+  border: 1px solid currentColor;
+  border-radius: var(--radius);
+  color: var(--cream);
+  background: var(--poster-color);
+  box-shadow: 0 8px 18px #24100e24;
+  text-align: left;
+  cursor: pointer;
+}
+
+.poster::after {
+  position: absolute;
+  inset: 5px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  opacity: 0.4;
+  content: "";
+  pointer-events: none;
+}
+
+.poster[data-ink="dark"] {
+  color: #38181c;
+}
+
+.posterLabel {
+  position: relative;
+  z-index: 1;
+  font-size: max(10px, calc(var(--poster-width) * 0.045));
+  font-weight: 600;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.posterArtwork {
+  display: block;
+  flex: 1;
+  min-height: 0;
+  margin: 4% 0;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.posterTitle {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  margin-top: auto;
+  font-family: var(--events-display), sans-serif;
+  font-size: calc(var(--poster-width) * 0.12);
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.posterTitle span {
+  font-family: var(--events-body), sans-serif;
+  font-size: 0.6em;
+}
+
+.poster.marquee,
+.poster.marquee-reverse {
+  aspect-ratio: 170 / 155;
+}
+
+.marquee {
+  transform: rotate(-3deg);
+}
+
+.marquee-reverse {
+  transform: rotate(3deg);
+}
