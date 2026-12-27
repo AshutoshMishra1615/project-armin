@@ -1,6 +1,10 @@
 @import "tailwindcss";
+@import "../components/footer/footer-animations.css";
 @source "../../../packages/ui/src";
 
+html {
+  scroll-behavior: smooth;
+}
 @font-face {
   font-family: "Hind:Regular";
   src: url("https://static.figma.com/font/Hind-Regular_1") format("woff2");
