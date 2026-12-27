@@ -1,4 +1,9 @@
-import React from "react";
+import chaiHand from "../../public/assets/about/chai-hand.png";
+import nimbuMirchi from "../../public/assets/about/nimbu-mirchi.png";
+import paniPuri from "../../public/assets/about/pani-puri.png";
+import splash from "../../public/assets/about/splash.png";
+import woman from "../../public/assets/about/woman.png";
+import { ArtworkImage } from "../ArtworkImage";
 import { AboutUsTitle } from "./AboutUsTitle";
 
 /**
@@ -32,10 +37,10 @@ export function AboutUsSection() {
         }}
       >
         {/* Left: Nimbu Mirchi ("NAZAR NA LAGE") hanging inside the Mughal arch */}
-        <img
-          src="/assets/about/nimbu-mirchi.png"
+        <ArtworkImage
+          src={nimbuMirchi}
+          sizes="21vw"
           alt="Nazar Na Lage nimbu mirchi charm"
-          draggable={false}
           className="pointer-events-auto absolute z-10 h-auto origin-top cursor-pointer object-contain drop-shadow-[0_2px_4px_rgba(60,30,10,0.2)] transition-[transform,filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform hover:scale-[1.05] hover:rotate-[4deg] hover:drop-shadow-[0_6px_12px_rgba(60,30,10,0.28)] motion-reduce:transition-none motion-reduce:hover:transform-none"
           style={{
             left: "-1.5%",
@@ -53,19 +58,19 @@ export function AboutUsSection() {
             width: "26.5%",
           }}
         >
-          <img
-            src="/assets/about/woman.png"
+          <ArtworkImage
+            src={woman}
+            sizes="26.5vw"
             alt="Traditional Indian folk-art woman illustration"
-            draggable={false}
             className="h-auto w-full -scale-x-100 object-contain"
           />
         </div>
 
         {/* Upper-Right: Pani Puri plate */}
-        <img
-          src="/assets/about/pani-puri.png"
+        <ArtworkImage
+          src={paniPuri}
+          sizes="25.5vw"
           alt="Plate of pani puri"
-          draggable={false}
           className="pointer-events-auto absolute z-10 h-auto cursor-pointer object-contain drop-shadow-[0_4px_8px_rgba(60,30,10,0.22)] transition-[transform,filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform hover:scale-[1.06] hover:rotate-[4deg] hover:drop-shadow-[0_8px_16px_rgba(60,30,10,0.3)] motion-reduce:transition-none motion-reduce:hover:transform-none"
           style={{
             right: "-5.5%",
@@ -75,10 +80,10 @@ export function AboutUsSection() {
         />
 
         {/* Bottom-Right: Henna hand holding cutting chai glass */}
-        <img
-          src="/assets/about/chai-hand.png"
+        <ArtworkImage
+          src={chaiHand}
+          sizes="28vw"
           alt="Mehndi hand holding a glass of masala chai"
-          draggable={false}
           className="pointer-events-auto absolute z-20 h-auto origin-bottom-right cursor-pointer object-contain drop-shadow-[0_4px_10px_rgba(60,30,10,0.25)] transition-[transform,filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform hover:scale-[1.05] hover:-translate-y-[0.5%] hover:-rotate-[2deg] hover:drop-shadow-[0_8px_18px_rgba(60,30,10,0.34)] motion-reduce:transition-none motion-reduce:hover:transform-none"
           style={{
             right: "-2%",
@@ -105,11 +110,11 @@ export function AboutUsSection() {
 
           {/* Body paragraph with splash accents */}
           <div className="relative mx-auto w-[95%] text-[#1F1410]">
-            <img
-              src="/assets/about/splash.png"
+            <ArtworkImage
+              src={splash}
+              sizes="3.3vw"
               alt=""
               aria-hidden="true"
-              draggable={false}
               className="pointer-events-none absolute -scale-x-100 object-contain"
               style={{
                 left: "-10%",
@@ -146,11 +151,11 @@ export function AboutUsSection() {
               </p>
             </div>
 
-            <img
-              src="/assets/about/splash.png"
+            <ArtworkImage
+              src={splash}
+              sizes="3.3vw"
               alt=""
               aria-hidden="true"
-              draggable={false}
               className="pointer-events-none absolute rotate-90 object-contain"
               style={{
                 right: "-2%",
@@ -202,18 +207,18 @@ export function AboutUsSection() {
         }}
       >
         {/* Top-Left: Nimbu Mirchi charm */}
-        <img
-          src="/assets/about/nimbu-mirchi.png"
+        <ArtworkImage
+          src={nimbuMirchi}
+          sizes="min(22vw, 96px)"
           alt="Nazar Na Lage nimbu mirchi charm"
-          draggable={false}
           className="pointer-events-none absolute -left-2 top-1 z-0 h-auto w-[22%] max-w-[96px] object-contain opacity-90 drop-shadow-[0_2px_4px_rgba(60,30,10,0.2)]"
         />
 
         {/* Top-Right: Pani Puri plate */}
-        <img
-          src="/assets/about/pani-puri.png"
+        <ArtworkImage
+          src={paniPuri}
+          sizes="min(25vw, 110px)"
           alt="Plate of pani puri"
-          draggable={false}
           className="pointer-events-none absolute -right-5 top-4 z-0 h-auto w-[25%] max-w-[110px] object-contain opacity-90 drop-shadow-[0_4px_8px_rgba(60,30,10,0.22)]"
         />
 
@@ -230,11 +235,11 @@ export function AboutUsSection() {
             lineHeight: 1.55,
           }}
         >
-          <img
-            src="/assets/about/splash.png"
+          <ArtworkImage
+            src={splash}
+            sizes="(min-width: 40rem) 1.5rem, 1.25rem"
             alt=""
             aria-hidden="true"
-            draggable={false}
             className="pointer-events-none absolute -left-4 -top-2 h-auto w-5 -scale-x-100 object-contain sm:w-6"
           />
 
@@ -256,11 +261,11 @@ export function AboutUsSection() {
             Come for the fest. Stay for the feeling.
           </p>
 
-          <img
-            src="/assets/about/splash.png"
+          <ArtworkImage
+            src={splash}
+            sizes="(min-width: 40rem) 1.5rem, 1.25rem"
             alt=""
             aria-hidden="true"
-            draggable={false}
             className="pointer-events-none absolute -right-2 -bottom-1 h-auto w-5 rotate-90 object-contain sm:w-6"
           />
         </div>
@@ -291,16 +296,16 @@ export function AboutUsSection() {
         </div>
 
         <div className="-mx-5 mt-1 flex w-[calc(100%+2.5rem)] items-end justify-between">
-          <img
-            src="/assets/about/woman.png"
+          <ArtworkImage
+            src={woman}
+            sizes="min(44vw, 200px)"
             alt="Traditional Indian folk-art woman illustration"
-            draggable={false}
             className="h-auto w-[44%] max-w-[200px] -scale-x-100 object-contain drop-shadow-[0_4px_8px_rgba(60,30,10,0.18)]"
           />
-          <img
-            src="/assets/about/chai-hand.png"
+          <ArtworkImage
+            src={chaiHand}
+            sizes="min(44vw, 200px)"
             alt="Mehndi hand holding a glass of masala chai"
-            draggable={false}
             className="h-auto w-[44%] max-w-[200px] object-contain drop-shadow-[0_4px_10px_rgba(60,30,10,0.25)]"
           />
         </div>

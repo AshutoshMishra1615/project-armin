@@ -1,6 +1,14 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
+import bottomCollage from "../../public/assets/footer/bottom-collage.png";
+import cornerLeft from "../../public/assets/footer/corner-left.png";
+import cornerRight from "../../public/assets/footer/corner-right.png";
+import lotusDivider from "../../public/assets/footer/lotus-divider.png";
+import mandalaWatermark from "../../public/assets/footer/mandala-watermark.png";
+import maroonArch from "../../public/assets/footer/maroon-arch.png";
+import mehndiHand from "../../public/assets/footer/mehndi-hand.png";
+import { ArtworkImage } from "../ArtworkImage";
 import { FooterLogo } from "./FooterLogo";
 
 const legalLinks = [
@@ -71,12 +79,12 @@ export function FooterSection() {
           containerType: "size",
         }}
       >
-        <img
+        <ArtworkImage
           data-footer-anim-item="mandala"
-          src="/assets/footer/mandala-watermark.png"
+          src={mandalaWatermark}
+          sizes="78vw"
           alt=""
           aria-hidden="true"
-          draggable={false}
           className="pointer-events-none absolute left-1/2 object-contain"
           style={{
             top: "-2%",
@@ -84,22 +92,22 @@ export function FooterSection() {
           }}
         />
 
-        <img
+        <ArtworkImage
           data-footer-anim-item="corner-left"
-          src="/assets/footer/corner-left.png"
+          src={cornerLeft}
+          sizes="30vw"
           alt=""
           aria-hidden="true"
-          draggable={false}
           className="pointer-events-none absolute left-0 top-0 z-10 h-auto object-contain"
           style={{ width: "30%" }}
         />
 
-        <img
+        <ArtworkImage
           data-footer-anim-item="corner-right"
-          src="/assets/footer/corner-right.png"
+          src={cornerRight}
+          sizes="24vw"
           alt=""
           aria-hidden="true"
-          draggable={false}
           className="pointer-events-none absolute right-0 top-0 z-10 h-auto object-contain"
           style={{ width: "24%" }}
         />
@@ -123,10 +131,10 @@ export function FooterSection() {
             width: "32%",
           }}
         >
-          <img
-            src="/assets/footer/mehndi-hand.png"
+          <ArtworkImage
+            src={mehndiHand}
+            sizes="32vw"
             alt="Decorative mehndi hand"
-            draggable={false}
             className="h-auto w-full -scale-x-100 object-contain drop-shadow-[0_6px_14px_rgba(60,30,10,0.22)]"
           />
         </div>
@@ -140,10 +148,10 @@ export function FooterSection() {
             width: "32%",
           }}
         >
-          <img
-            src="/assets/footer/mehndi-hand.png"
+          <ArtworkImage
+            src={mehndiHand}
+            sizes="32vw"
             alt="Decorative mehndi hand"
-            draggable={false}
             className="h-auto w-full object-contain drop-shadow-[0_6px_14px_rgba(60,30,10,0.22)]"
           />
         </div>
@@ -156,20 +164,20 @@ export function FooterSection() {
             bottom: "-1%",
           }}
         >
-          <img
-            src="/assets/footer/maroon-arch.png"
+          <ArtworkImage
+            src={maroonArch}
+            sizes="92vw"
             alt=""
             aria-hidden="true"
-            draggable={false}
             className="pointer-events-none h-auto w-full object-contain drop-shadow-[0_-4px_18px_rgba(40,8,10,0.28)]"
           />
         </div>
 
-        <img
+        <ArtworkImage
           data-footer-anim-item="collage"
-          src="/assets/footer/bottom-collage.png"
+          src={bottomCollage}
+          sizes="100vw"
           alt="Indian Maximalism cultural collage"
-          draggable={false}
           className="pointer-events-none absolute bottom-0 left-0 z-20 h-auto w-full object-contain"
         />
 
@@ -302,11 +310,11 @@ export function FooterSection() {
             </a>
           </p>
 
-          <img
-            src="/assets/footer/lotus-divider.png"
+          <ArtworkImage
+            src={lotusDivider}
+            sizes="28.1vw"
             alt=""
             aria-hidden="true"
-            draggable={false}
             className="pointer-events-none h-auto w-[54%] object-contain opacity-95"
             style={{ marginTop: "-1.5cqw" }}
           />
@@ -314,32 +322,32 @@ export function FooterSection() {
       </div>
 
       <div className="relative flex w-full flex-col items-center overflow-clip pt-10 md:hidden">
-        <img
+        <ArtworkImage
           data-footer-anim-item="mandala"
-          src="/assets/footer/mandala-watermark.png"
+          src={mandalaWatermark}
+          sizes="96vw"
           alt=""
           aria-hidden="true"
-          draggable={false}
           className="pointer-events-none absolute left-1/2 object-contain"
           style={{
             top: "2%",
             width: "96%",
           }}
         />
-        <img
+        <ArtworkImage
           data-footer-anim-item="corner-left"
-          src="/assets/footer/corner-left.png"
+          src={cornerLeft}
+          sizes="34vw"
           alt=""
           aria-hidden="true"
-          draggable={false}
           className="pointer-events-none absolute left-0 top-0 z-10 h-auto w-[34%] object-contain"
         />
-        <img
+        <ArtworkImage
           data-footer-anim-item="corner-right"
-          src="/assets/footer/corner-right.png"
+          src={cornerRight}
+          sizes="28vw"
           alt=""
           aria-hidden="true"
-          draggable={false}
           className="pointer-events-none absolute right-0 top-0 z-10 h-auto w-[28%] object-contain"
         />
 
@@ -359,10 +367,10 @@ export function FooterSection() {
             width: "36%",
           }}
         >
-          <img
-            src="/assets/footer/mehndi-hand.png"
+          <ArtworkImage
+            src={mehndiHand}
+            sizes="36vw"
             alt="Decorative mehndi hand"
-            draggable={false}
             className="h-auto w-full -scale-x-100 object-contain drop-shadow-[0_6px_14px_rgba(60,30,10,0.22)]"
           />
         </div>
@@ -376,10 +384,10 @@ export function FooterSection() {
             width: "36%",
           }}
         >
-          <img
-            src="/assets/footer/mehndi-hand.png"
+          <ArtworkImage
+            src={mehndiHand}
+            sizes="36vw"
             alt="Decorative mehndi hand"
-            draggable={false}
             className="h-auto w-full object-contain drop-shadow-[0_6px_14px_rgba(60,30,10,0.22)]"
           />
         </div>
@@ -388,11 +396,11 @@ export function FooterSection() {
           data-footer-anim-item="arch-bg"
           className="relative z-10 mt-6 w-[112%] max-w-none"
         >
-          <img
-            src="/assets/footer/maroon-arch.png"
+          <ArtworkImage
+            src={maroonArch}
+            sizes="112vw"
             alt=""
             aria-hidden="true"
-            draggable={false}
             className="pointer-events-none h-auto w-full object-contain drop-shadow-[0_-4px_18px_rgba(40,8,10,0.28)]"
           />
         </div>
@@ -493,20 +501,20 @@ export function FooterSection() {
               </a>
             </p>
 
-            <img
-              src="/assets/footer/lotus-divider.png"
+            <ArtworkImage
+              src={lotusDivider}
+              sizes="min(65vw - 1.625rem, 240px)"
               alt=""
               aria-hidden="true"
-              draggable={false}
               className="mx-auto mt-3 h-auto w-[65%] max-w-[240px] object-contain opacity-95"
             />
           </div>
 
-          <img
+          <ArtworkImage
             data-footer-anim-item="collage"
-            src="/assets/footer/bottom-collage.png"
+            src={bottomCollage}
+            sizes="100vw"
             alt="Indian Maximalism cultural collage"
-            draggable={false}
             className="pointer-events-none mt-2 h-auto w-full object-contain"
           />
         </div>
