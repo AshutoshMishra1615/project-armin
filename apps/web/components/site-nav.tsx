@@ -1,17 +1,18 @@
 "use client";
 
 import { Patrick_Hand } from "next/font/google";
+import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 const navFont = Patrick_Hand({ weight: "400", subsets: ["latin"] });
 
-const navLinks = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Events", href: "#events" },
-  { label: "FAQs", href: "#faqs" },
-  { label: "Sponsors", href: "#sponsors" },
-];
+export const navLinks = [
+  { label: "Home", home: "#home", faqs: "/" },
+  { label: "About", home: "#about-us", faqs: "/#about-us" },
+  { label: "Events", home: "#events", faqs: "/#events" },
+  { label: "FAQs", home: "/faqs", faqs: "#faqs" },
+  { label: "Sponsors", home: "#sponsors", faqs: "/#sponsors" },
+] as const;
 
 /** Keep in step with the `phone` variant in globals.css. */
 const DESKTOP_QUERY = "(min-width: 48rem)";
@@ -23,13 +24,16 @@ const fillClass = "bg-[#b30f1f] [clip-path:inherit]";
 
 // Placed as in the frame on wide screens; a compact centred bar on phones.
 const navClass = [
-  "group absolute top-[7.8%] left-1/2 z-4 w-[min(94%,35rem)] text-white [translate:-50%_0]",
+  "group pointer-events-auto left-1/2 z-4 w-[min(94%,35rem)] text-white [translate:-50%_0]",
   "wide:left-[calc(50%-var(--center-u)*281.5)] wide:w-[calc(var(--center-u)*567)] wide:[translate:none]",
-  "phone:top-[max(1rem,env(safe-area-inset-top))] phone:left-1/2 phone:w-[min(92%,24rem)] phone:[translate:-50%_0]",
+  "phone:left-1/2 phone:w-[min(92%,24rem)] phone:[translate:-50%_0]",
 ].join(" ");
 
+const heroPosition =
+  "fixed top-[7.8%] md:data-[docked=true]:top-[min(1rem,1vw)] phone:top-[max(1rem,env(safe-area-inset-top))] motion-safe:transition-[top] motion-safe:duration-200";
+
 const scrimClass = [
-  "pointer-events-none absolute inset-0 z-4 hidden bg-[rgb(40_0_8/0.6)] opacity-0 transition-opacity duration-300 phone:block",
+  "pointer-events-none fixed inset-0 z-4 hidden bg-[rgb(40_0_8/0.6)] opacity-0 transition-opacity duration-300 phone:block",
   "data-[open=true]:pointer-events-auto data-[open=true]:opacity-100 motion-reduce:transition-none!",
 ].join(" ");
 
@@ -45,6 +49,7 @@ const barLines = [
 // On phones the dropdown unrolls from under the banner; closing is quicker than opening.
 const panelClass = [
   "phone:absolute phone:inset-x-3 phone:top-[calc(100%+0.5rem)] phone:rounded-2xl",
+  "phone:max-h-[calc(100dvh-5.5rem-env(safe-area-inset-top))] phone:overflow-y-auto",
   "phone:invisible phone:opacity-0 phone:[translate:0_-0.5rem] phone:[clip-path:inset(0_0_100%_0_round_1rem)]",
   "phone:shadow-[0_1rem_2rem_rgb(30_0_6/0.45)]",
   "phone:[transition:clip-path_.25s_ease-in,opacity_.2s_ease-in,translate_.25s_ease-in,visibility_0s_.25s]",
@@ -75,10 +80,33 @@ const itemClass = [
 const linkClass =
   "block px-[0.15rem] py-[0.6rem] hover:text-[#ffd56a] hover:underline focus-visible:text-[#ffd56a] focus-visible:underline wide:py-[calc(var(--center-u)*8.4)] phone:py-[0.6rem] phone:active:text-[#ffd56a] short-phone:py-[0.45rem]";
 
-export function HeroNav() {
+export function SiteNav({ page }: { page: "home" | "faqs" }) {
   const [open, setOpen] = useState(false);
+  const [docked, setDocked] = useState(false);
+  const [pastMain, setPastMain] = useState(false);
   const navRef = useRef<HTMLElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
+
+  // Keep the original hero position, dock above About, then leave the footer artwork clear.
+  useEffect(() => {
+    if (page !== "home") return;
+    const hero = navRef.current?.closest("section");
+    const main = hero?.closest("main");
+    if (!hero || !main) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.target === hero) setDocked(entry.intersectionRatio < 0.5);
+          if (entry.target === main) setPastMain(!entry.isIntersecting);
+        }
+      },
+      { threshold: [0, 0.5], rootMargin: "-1px 0px 0px" },
+    );
+    observer.observe(hero);
+    observer.observe(main);
+    return () => observer.disconnect();
+  }, [page]);
 
   useEffect(() => {
     if (!open) return;
@@ -111,9 +139,10 @@ export function HeroNav() {
       <div className={scrimClass} data-open={open} aria-hidden />
       <nav
         ref={navRef}
-        data-wind="nav"
+        data-wind={page === "home" ? "nav" : undefined}
         aria-label="Main"
-        className={`${navClass} ${navFont.className}`}
+        className={`${navClass} ${navFont.className} ${page === "home" ? heroPosition : "relative"} ${pastMain && !open ? "invisible" : ""}`}
+        data-docked={docked}
         data-open={open}
         onBlur={(event) => {
           // Tabbing out of the menu closes it.
@@ -131,7 +160,7 @@ export function HeroNav() {
               type="button"
               className="relative h-12 w-12 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#e8b23a] focus-visible:[outline-offset:-0.4rem]"
               aria-expanded={open}
-              aria-controls="hero-menu"
+              aria-controls="site-menu"
               aria-label={open ? "Close menu" : "Open menu"}
               onClick={() => setOpen((value) => !value)}
             >
@@ -142,15 +171,25 @@ export function HeroNav() {
           </div>
         </div>
 
-        <div id="hero-menu" className={`${frameClass} ${panelClass}`}>
+        <div id="site-menu" className={`${frameClass} ${panelClass}`}>
           <ul className={`${fillClass} ${listClass}`}>
-            {navLinks.map((link, index) => (
-              <li key={link.href} className={itemClass} style={{ "--i": index } as CSSProperties}>
-                <a href={link.href} className={linkClass} onClick={() => setOpen(false)}>
-                  {link.label}
-                </a>
-              </li>
-            ))}
+            {navLinks.map((link, index) => {
+              // Native anchors scroll again even when the URL already has this hash.
+              const href = link[page];
+              const NavLink = href.startsWith("#") ? "a" : Link;
+              return (
+                <li key={link.label} className={itemClass} style={{ "--i": index } as CSSProperties}>
+                  <NavLink
+                    href={href}
+                    aria-current={href === "#faqs" ? "page" : undefined}
+                    className={linkClass}
+                    onClick={() => setOpen(false)}
+                  >
+                    {link.label}
+                  </NavLink>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </nav>
