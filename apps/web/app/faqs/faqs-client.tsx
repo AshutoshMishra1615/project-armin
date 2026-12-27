@@ -1,14 +1,15 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
+import { navLinks, SiteNav } from "../../components/site-nav";
 
 const categories = ["All", "General", "Registration", "Stay & Travel", "Contact"] as const;
 type Category = (typeof categories)[number];
 type Panel = "About" | "Events" | "Sponsors" | "Register";
 
 const events = ["Breakbeats", "Footloose", "Fashionista", "Open Mic"];
-const nav = ["Home", "About", "Events", "FAQs", "Sponsors"] as const;
 const ticker =
   "NITRUTSAV 2026 · NIT ROURKELA · [FEST DATES] · BREAKBEATS · FOOTLOOSE · FASHIONISTA · OPEN MIC ·";
 const about =
@@ -85,18 +86,16 @@ function Action({
   children,
   onClick,
   tone = "gold",
-  compact = false,
 }: {
   children: ReactNode;
   onClick: () => void;
   tone?: "gold" | "wine";
-  compact?: boolean;
 }) {
   return (
     <button
       type="button"
       onClick={onClick}
-      className={`inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full border-[0.1875rem] border-ink font-display text-[max(14px,1.125rem)] leading-normal hover:shadow-[3px_3px_0_var(--color-ink)] active:translate-y-px ${tone === "wine" ? "bg-wine text-paper" : "bg-gold text-ink"} ${compact ? "px-[1.375rem] py-[0.5rem]" : "px-[1.75rem] py-[0.75rem]"}`}
+      className={`inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full border-[0.1875rem] border-ink px-[1.75rem] py-[0.75rem] font-display text-[max(14px,1.125rem)] leading-normal hover:shadow-[3px_3px_0_var(--color-ink)] active:translate-y-px ${tone === "wine" ? "bg-wine text-paper" : "bg-gold text-ink"}`}
     >
       {children}
     </button>
@@ -212,31 +211,6 @@ export default function FaqsClient() {
     .map((item, index) => ({ ...item, index }))
     .filter((item) => category === "All" || item.category === category);
 
-  function navLink(label: (typeof nav)[number], className: string, header = false) {
-    if (label === "Home" || label === "FAQs") {
-      return (
-        <a
-          key={label}
-          href={label === "Home" ? "#top" : "#faqs"}
-          aria-current={label === "FAQs" && header ? "page" : undefined}
-          className={className}
-        >
-          {label}
-        </a>
-      );
-    }
-    return (
-      <button
-        key={label}
-        type="button"
-        onClick={() => setPanel(label)}
-        className={`${className} cursor-pointer`}
-      >
-        {label}
-      </button>
-    );
-  }
-
   return (
     <div id="top" className="relative min-h-dvh bg-paper font-body text-ink">
       <div
@@ -245,21 +219,9 @@ export default function FaqsClient() {
       >
         <div className="absolute top-20 -right-24 size-64 rounded-full bg-[radial-gradient(circle_farthest-corner,#f7f3e8_26%,#f2b632_26%_38%,#6b1522_38%_50%,#f0508f_50%_62%,#f7f3e8_62%_66%,#3fb5a8_66%_78%,#111_78%_80%,transparent_80%)] sm:top-[3.75rem] sm:-right-[9.375rem] sm:size-[30rem]" />
       </div>
-      <nav
-        aria-label="Main"
-        className="sticky top-0 z-10 flex flex-wrap items-center justify-center gap-x-3 border-b-[0.1875rem] border-ink bg-[#f7f3e8e0] px-3 py-1 backdrop-blur-[10px] sm:gap-x-[3rem] sm:py-[0.875rem]"
-      >
-        {nav.map((label) =>
-          navLink(
-            label,
-            `inline-flex min-h-11 items-center border-b-[0.1875rem] pt-[0.25rem] font-display text-[clamp(14px,1.625rem,26px)] ${label === "FAQs" ? "border-[#e8a91e]" : "border-transparent text-[#5c5c5c] hover:border-[#e8a91e] hover:text-ink"}`,
-            true
-          )
-        )}
-        <Action tone="wine" compact onClick={() => setPanel("Register")}>
-          Register
-        </Action>
-      </nav>
+      <header className="pointer-events-none sticky top-0 z-40 py-[min(1rem,1vw)] wide:[--center-u:min(100vw/937,100svh/462)] phone:pt-[max(1rem,env(safe-area-inset-top))] phone:pb-4">
+        <SiteNav page="faqs" />
+      </header>
 
       <div className="relative overflow-hidden border-b-[0.1875rem] border-ink bg-ink py-[0.625rem] font-display text-[1.25rem] leading-normal tracking-[0.08em] text-gold">
         <div className="flex w-max gap-3 whitespace-nowrap">
@@ -400,8 +362,22 @@ export default function FaqsClient() {
           <nav aria-label="Explore">
             <h2 className="font-display text-[1.25rem] text-gold">Explore</h2>
             <ul className="mt-1">
-              {nav.map((label) => (
-                <li key={label}>{navLink(label, footerLink)}</li>
+              {navLinks.map(({ label, faqs: href }) => (
+                <li key={label}>
+                  {label === "Home" || label === "FAQs" ? (
+                    <Link href={href} className={footerLink}>
+                      {label}
+                    </Link>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setPanel(label)}
+                      className={`${footerLink} cursor-pointer`}
+                    >
+                      {label}
+                    </button>
+                  )}
+                </li>
               ))}
             </ul>
           </nav>

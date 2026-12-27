@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { HeroIntro } from "./hero-intro";
-import { HeroNav } from "./hero-nav";
+import { SiteNav } from "./site-nav";
 import { ParallaxSection } from "./parallax-section";
 import { materials, type WindBody } from "./wind";
 import { WindField } from "./wind-field";
@@ -181,7 +181,7 @@ const windBodies: Record<string, WindBody> = {
  * the whole frame into one screen, using whichever of width or height is tighter.
  */
 const heroClass = [
-  "relative isolate h-svh min-h-[34rem] w-full overflow-hidden",
+  "relative isolate z-40 h-svh min-h-[34rem] w-full overflow-hidden",
   "[--side-u:min(100vw/440,100svh/880)] [--center-u:min(100vw/520,100svh/900)]",
   "wide:min-h-0 wide:[--center-u:min(100vw/937,100svh/462)]",
   // The sides may grow a little more, to fill the height on 16:10 screens.
@@ -285,7 +285,7 @@ export function HeroSection() {
       ))}
 
       {/* The banner is a CSS stand-in: there is no banner image among the assets. */}
-      <HeroNav />
+      <SiteNav page="home" />
 
       <h1 className={titleClass}>
         <div data-wind="title" className={titleArtClass}>

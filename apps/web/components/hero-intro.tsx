@@ -142,7 +142,12 @@ export function HeroIntro() {
       section.dataset.intro = "done";
       setDone(true);
     };
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    // The fixed menu must be available immediately on direct links below the hero.
+    const target = document.querySelector(":target");
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      (target && !section.contains(target))
+    ) {
       finishNow();
       return;
     }
@@ -515,6 +520,10 @@ export function HeroIntro() {
       if (cancelled) return;
       await visible();
       if (cancelled) return;
+      if (section.getBoundingClientRect().bottom <= 0) {
+        finishNow();
+        return;
+      }
       const playing = await Promise.race([
         video.play().then(
           () => true,

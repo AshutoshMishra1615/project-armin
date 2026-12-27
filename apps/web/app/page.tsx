@@ -1,13 +1,12 @@
-import { Navbar } from "../components/Navbar";
 import { AboutUsSection } from "../components/about-us/AboutUsSection";
 import { LazyFooter } from "../components/footer/LazyFooter";
+import { HeroSection } from "../components/hero-section";
 
 export default function WebHomePage() {
   return (
     <div className="flex min-h-screen flex-col bg-[#F5E6C4]">
-      <Navbar />
-
-      <main id="home" className="flex min-h-screen flex-1 flex-col">
+      <main className="flex min-h-screen flex-1 flex-col">
+        <HeroSection />
         <AboutUsSection />
 
         {/* Cream parchment section slots so remaining sections have room before Footer */}
