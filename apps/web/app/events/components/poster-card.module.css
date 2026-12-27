@@ -31,6 +31,15 @@
   color: #38181c;
 }
 
+.posterMeta {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
 .posterLabel {
   position: relative;
   z-index: 1;
@@ -38,6 +47,28 @@
   font-weight: 600;
   line-height: 1.2;
   text-transform: uppercase;
+}
+
+.posterTime {
+  font-size: max(10px, calc(var(--poster-width) * 0.042));
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+  white-space: nowrap;
+}
+
+.posterVenue {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 2px;
+  font-size: max(10px, calc(var(--poster-width) * 0.044));
+  font-weight: 600;
+  opacity: 0.85;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .posterArtwork {

@@ -2,32 +2,19 @@
 
 import { useEffect, useRef, useState } from "react";
 import { EventDialog } from "./components/event-dialog";
-import { EventsLineup } from "./components/events-lineup";
 import { FeaturedStage } from "./components/featured-stage";
-import { days, defaultDay, events, isDayId } from "./events-data";
-import type { DayId, FestivalEvent, Filter } from "./events-data";
+import { days, defaultDay, isDayId } from "./events-data";
+import type { DayId, FestivalEvent } from "./events-data";
 import styles from "./components/events-experience.module.css";
-import { Navbar } from "../../components/Navbar";
+import { SiteNav } from "../../components/site-nav";
 import { LazyFooter } from "../../components/footer/LazyFooter";
 
 export function EventsExperience({ initialDay }: { initialDay: DayId }) {
   const [dayId, setDayId] = useState(initialDay);
-  const [filter, setFilter] = useState<Filter>("All");
-  const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<FestivalEvent | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   const day = days.find((item) => item.id === dayId)!;
-  const visibleEvents = events.filter((event) => {
-    const matchesFilter = filter === "All" || event.category === filter;
-    const search = query.trim().toLocaleLowerCase();
-    return (
-      matchesFilter &&
-      `${event.name} ${event.label} ${event.category} ${event.description}`
-        .toLocaleLowerCase()
-        .includes(search)
-    );
-  });
 
   useEffect(() => {
     const onPopState = () => {
@@ -54,7 +41,9 @@ export function EventsExperience({ initialDay }: { initialDay: DayId }) {
 
   return (
     <>
-      <Navbar />
+      <header className="pointer-events-none fixed left-0 right-0 top-0 z-40 py-[min(1rem,1vw)] wide:[--center-u:min(100vw/937,100svh/462)] phone:pt-[max(1rem,env(safe-area-inset-top))] phone:pb-4">
+        <SiteNav page="events" />
+      </header>
       <main className={styles.page}>
         <FeaturedStage
           day={day}
@@ -62,15 +51,11 @@ export function EventsExperience({ initialDay }: { initialDay: DayId }) {
           onDayChange={chooseDay}
           onOpen={setSelected}
         />
-        <EventsLineup
-          visibleEvents={visibleEvents}
-          filter={filter}
-          query={query}
-          onFilterChange={setFilter}
-          onQueryChange={setQuery}
-          onSelect={setSelected}
+        <EventDialog
+          selected={selected}
+          dialogRef={dialogRef}
+          onDismiss={() => setSelected(null)}
         />
-        <EventDialog selected={selected} dialogRef={dialogRef} onDismiss={() => setSelected(null)} />
       </main>
       <LazyFooter />
     </>

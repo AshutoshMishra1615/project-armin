@@ -9,22 +9,8 @@ export default function WebHomePage() {
         <HeroSection />
         <AboutUsSection />
 
-        {/* Cream parchment section slots so remaining sections have room before Footer */}
-        <section
-          id="events"
-          aria-label="Events"
-          className="min-h-[40svh] scroll-mt-20 bg-[#F5E6C4]"
-        />
-        <section
-          id="faqs"
-          aria-label="FAQs"
-          className="min-h-[40svh] scroll-mt-20 bg-[#F5E6C4]"
-        />
-        <section
-          id="sponsors"
-          aria-label="Sponsors"
-          className="min-h-[40svh] scroll-mt-20 bg-[#F5E6C4]"
-        />
+        
+        
       </main>
 
       {/* True Footer anchored seamlessly below About Us, fading up into view */}

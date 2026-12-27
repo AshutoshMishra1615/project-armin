@@ -1,36 +1,26 @@
 .scrollRegion {
-  --accent: var(--gold);
-  --on-accent: #281218;
+  --accent: #850b18;
+  --on-accent: #fff5e0;
+  --focus: #850b18;
   height: calc(100svh + var(--steps) * 96vh);
-  color: var(--cream);
+  color: #4a0d10;
+  background:
+    linear-gradient(180deg, rgba(245, 230, 196, 0.88) 0%, rgba(240, 199, 126, 0.72) 100%),
+    url("/assets/about/parchment-bg.jpg") center / cover no-repeat;
   transition: background-color 500ms ease;
 }
 
-.scrollRegion[data-look="gallery"] {
-  --accent: #9c2a33;
-  --on-accent: var(--cream);
-  color: var(--wine);
-  background: #f0c77e;
-}
-
-.scrollRegion:not([data-look="gallery"]) {
-  --focus: var(--gold);
-}
-
-.scrollRegion[data-look="stack"] {
-  background: #402353;
-}
-
-.scrollRegion[data-look="marquee"] {
-  background: #581522;
-}
-
-.scrollRegion[data-look="spiral"] {
-  background: #45151a;
-}
-
+.scrollRegion[data-look="gallery"],
+.scrollRegion[data-look="stack"],
+.scrollRegion[data-look="marquee"],
+.scrollRegion[data-look="spiral"],
 .scrollRegion[data-look="rang"] {
-  background: #143630;
+  --accent: #850b18;
+  --on-accent: #fff5e0;
+  color: #4a0d10;
+  background:
+    linear-gradient(180deg, rgba(245, 230, 196, 0.88) 0%, rgba(240, 199, 126, 0.72) 100%),
+    url("/assets/about/parchment-bg.jpg") center / cover no-repeat;
 }
 
 /* The background runs up behind the Navbar; the content starts below it. */
@@ -58,7 +48,7 @@
   justify-content: space-between;
   align-items: end;
   position: relative;
-  z-index: 1;
+  z-index: 20;
   gap: 12px 24px;
   flex: none;
 }
@@ -73,8 +63,50 @@
 
 .dayNav {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 8px;
+}
+
+.scheduleStrip {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.scheduleChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: var(--radius-pill);
+  font-size: max(12px, var(--text-small));
+  line-height: 1.2;
+  background: color-mix(in srgb, currentColor 6%, transparent);
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.scheduleChip[aria-current="true"] {
+  border-color: var(--accent);
+  color: var(--on-accent);
+  background: var(--accent);
+}
+
+.scheduleChip:hover {
+  transform: translateY(-1px);
+}
+
+.scheduleTime {
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.scheduleName {
+  font-family: var(--events-display), sans-serif;
+  font-weight: 800;
 }
 
 .dayNav button,
@@ -102,9 +134,11 @@
 .gallery,
 .marquee {
   position: relative;
+  z-index: 1;
   flex: 1;
   min-height: 0;
   margin: 8px 0;
+  overflow: clip;
   container-type: size;
   animation: stage-in 450ms ease-out;
 }
@@ -181,10 +215,10 @@
 
 .spiral path {
   fill: none;
-  stroke: var(--gold);
+  stroke: #850b18;
   stroke-width: 2px;
   stroke-linecap: round;
-  opacity: 0.6;
+  opacity: 0.48;
   vector-effect: non-scaling-stroke;
 }
 
@@ -250,6 +284,8 @@
 }
 
 .controls {
+  position: relative;
+  z-index: 20;
   display: flex;
   align-items: center;
   gap: 20px;
