@@ -1,2 +1,7 @@
 @import "tailwindcss";
 @source "../../../packages/ui/src";
+
+/* Declared in this order so that the later ones win when two apply. */
+@custom-variant wide (@media (min-aspect-ratio: 3/2));
+@custom-variant phone (@media (width < 48rem));
+@custom-variant short-phone (@media (width < 48rem) and (height < 30rem));
