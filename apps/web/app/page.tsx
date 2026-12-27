@@ -7,13 +7,25 @@ export default function WebHomePage() {
     <div className="flex min-h-screen flex-col bg-[#F5E6C4]">
       <Navbar />
 
-      <main id="home" className="flex flex-1 flex-col">
+      <main id="home" className="flex min-h-screen flex-1 flex-col">
         <AboutUsSection />
 
-        {/* Zero-height anchor targets so About Us hands off seamlessly to Footer */}
-        <div id="events" aria-label="Events" className="h-0 scroll-mt-20" />
-        <div id="faqs" aria-label="FAQs" className="h-0 scroll-mt-20" />
-        <div id="sponsors" aria-label="Sponsors" className="h-0 scroll-mt-20" />
+        {/* Cream parchment section slots so remaining sections have room before Footer */}
+        <section
+          id="events"
+          aria-label="Events"
+          className="min-h-[40svh] scroll-mt-20 bg-[#F5E6C4]"
+        />
+        <section
+          id="faqs"
+          aria-label="FAQs"
+          className="min-h-[40svh] scroll-mt-20 bg-[#F5E6C4]"
+        />
+        <section
+          id="sponsors"
+          aria-label="Sponsors"
+          className="min-h-[40svh] scroll-mt-20 bg-[#F5E6C4]"
+        />
       </main>
 
       {/* True Footer anchored seamlessly below About Us, fading up into view */}

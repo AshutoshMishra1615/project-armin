@@ -14,8 +14,7 @@ export function AboutUsTitle() {
         alt="हमारे बारे में"
         lang="hi"
         draggable={false}
-        className="pointer-events-none h-auto w-[42%] object-contain drop-shadow-[0_1px_1px_rgba(92,28,10,0.22)]"
-        style={{ marginBottom: "-0.8cqw" }}
+        className="pointer-events-none -mb-1 h-auto w-[42%] object-contain drop-shadow-[0_1px_1px_rgba(92,28,10,0.22)] md:mb-[-0.8cqw]"
       />
 
       {/* Floral patterned "ABOUT US" + chili sticker */}
