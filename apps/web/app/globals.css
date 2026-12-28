@@ -4,6 +4,20 @@
 
 html {
   scroll-behavior: smooth;
+  cursor: url("/cursor.svg") 4 3, auto;
+}
+
+body {
+  cursor: url("/cursor.svg") 4 3, auto;
+}
+
+a,
+button,
+[role="button"],
+[role="tab"],
+summary,
+select {
+  cursor: url("/cursor.svg") 4 3, pointer;
 }
 @font-face {
   font-family: "Hind:Regular";

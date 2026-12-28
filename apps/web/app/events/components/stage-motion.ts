@@ -126,13 +126,10 @@ function tunnel(t: number, slot: number, compact: boolean): Pose {
 }
 
 export function posterPose(look: StageLook, t: number, slot: number, compact: boolean): Pose {
+  void slot;
   switch (look) {
-    case "stack":
-      return stack(t);
     case "spiral":
       return spiral(t, compact);
-    case "rang":
-      return tunnel(t, slot, compact);
     default:
       return parade(t);
   }

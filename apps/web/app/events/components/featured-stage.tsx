@@ -1,36 +1,16 @@
 import type { CSSProperties } from "react";
-import { days, featuredEvents } from "../events-data";
+import { useMemo } from "react";
+import { days, eventsForDay } from "../events-data";
 import type { DayId, FestivalDay, FestivalEvent } from "../events-data";
 import { PosterCard } from "./poster-card";
-import { frameCount, framePose, posterPose, spiralPath } from "./stage-motion";
-import type { StageLook } from "./stage-motion";
+import { posterPose, spiralPath } from "./stage-motion";
 import { useStageMotion } from "./use-stage-motion";
 import styles from "./featured-stage.module.css";
 import sharedStyles from "./events-shared.module.css";
 
 type CustomProperties = CSSProperties & Record<`--${string}`, string | number>;
 
-const count = featuredEvents.length;
-
-/** The posters form a loop, repeated once so both sides are always filled. */
-const slots = [0, 1].flatMap((copy) =>
-  featuredEvents.map((event, index) => ({ event, slot: copy * count + index, duplicate: copy > 0 })),
-);
-const marqueeCopies = [0, 1, 2, 3, 4];
-const frames = Array.from({ length: frameCount }, (_, frame) => ({
-  frame,
-  style: framePose(frame, 0),
-}));
-
-/** Where each poster stands before the first animation frame. */
-const openingPoses = Object.fromEntries(
-  days.map(({ look }) => [
-    look,
-    slots.map(({ slot }) =>
-      posterPose(look, slot < count ? slot : slot - slots.length, slot, false),
-    ),
-  ]),
-) as Record<StageLook, ReturnType<typeof posterPose>[]>;
+const marqueeCopies = [0, 1, 2, 3, 4, 5];
 
 export function FeaturedStage({
   day,
@@ -44,6 +24,30 @@ export function FeaturedStage({
   onOpen: (event: FestivalEvent) => void;
 }) {
   const { look } = day;
+  const dayEvents = useMemo(() => eventsForDay(day.id), [day.id]);
+  const count = dayEvents.length;
+
+  /** Repeat the day's events enough times so both sides of the stage stay filled. */
+  const slots = useMemo(() => {
+    const repeats = Math.max(2, Math.ceil(6 / count));
+    return Array.from({ length: repeats }, (_, copy) => copy).flatMap((copy) =>
+      dayEvents.map((event, index) => ({
+        event,
+        slot: copy * count + index,
+        duplicate: copy > 0,
+      })),
+    );
+  }, [dayEvents, count]);
+
+  /** Where each poster stands before the first animation frame. */
+  const openingPoses = useMemo(
+    () =>
+      slots.map(({ slot }) =>
+        posterPose(look, slot < count ? slot : slot - slots.length, slot, false),
+      ),
+    [look, slots, count],
+  );
+
   const {
     regionRef,
     stageRef,
@@ -58,7 +62,7 @@ export function FeaturedStage({
   function chooseDay(next: DayId) {
     if (next === day.id) return;
     onDayChange(next);
-    // Each day opens on its first poster.
+    // Each day opens on its earliest event.
     scrollToIndex(0, true);
   }
 
@@ -66,15 +70,15 @@ export function FeaturedStage({
     <section
       ref={regionRef}
       className={styles.scrollRegion}
-      style={{ "--steps": count - 1 } as CustomProperties}
+      style={{ "--steps": Math.max(1, count - 1) } as CustomProperties}
       data-look={look}
-      aria-label="Featured events"
+      aria-label={`${day.name} events`}
     >
       <div ref={stageRef} className={styles.stage}>
         <div className={styles.stageInner}>
           <div className={styles.heading}>
             <div>
-              <p className={`${sharedStyles.eyebrow} ${look === "gallery" ? sharedStyles.darkEyebrow : ""}`}>
+              <p className={`${sharedStyles.eyebrow} ${sharedStyles.darkEyebrow}`}>
                 <span lang="hi">कार्यक्रम</span> <span>/</span> NITRUTSAV ’26
               </p>
               <h1 className={styles.stageTitle}>{day.name}</h1>
@@ -93,12 +97,28 @@ export function FeaturedStage({
             </nav>
           </div>
 
+          <div className={styles.scheduleStrip} role="list" aria-label={`${day.name} schedule`}>
+            {dayEvents.map((event, index) => (
+              <button
+                key={event.name}
+                type="button"
+                role="listitem"
+                onClick={() => scrollToIndex(index)}
+                className={styles.scheduleChip}
+                aria-current={index === activeIndex ? "true" : undefined}
+              >
+                <span className={styles.scheduleTime}>{event.time}</span>
+                <span className={styles.scheduleName}>{event.name}</span>
+              </button>
+            ))}
+          </div>
+
           {look === "marquee" ? (
             <div
-              key={look}
+              key={`${look}-${day.id}`}
               className={styles.marquee}
               role="group"
-              aria-label="Featured event posters"
+              aria-label={`${day.name} event posters in chronological order`}
               data-gallery
               onPointerEnter={(event) => {
                 if (event.pointerType === "mouse") holdMarquee({ hover: true });
@@ -114,11 +134,15 @@ export function FeaturedStage({
             >
               {[0, 1].map((row) => (
                 <div className={styles.marqueeViewport} key={row}>
-                  <div className={styles.marqueeTrack} data-row={row} data-copies={marqueeCopies.length}>
+                  <div
+                    className={styles.marqueeTrack}
+                    data-row={row}
+                    data-copies={marqueeCopies.length}
+                  >
                     {marqueeCopies.flatMap((copy) =>
-                      featuredEvents.map((event) => (
+                      dayEvents.map((event) => (
                         <PosterCard
-                          key={`${copy}-${event.name}`}
+                          key={`${row}-${copy}-${event.name}`}
                           event={event}
                           onOpen={onOpen}
                           variant={row === 0 ? "marquee" : "marquee-reverse"}
@@ -132,13 +156,12 @@ export function FeaturedStage({
             </div>
           ) : (
             <div
-              key={look}
+              key={`${look}-${day.id}`}
               className={styles.gallery}
               role="group"
-              aria-label="Featured event posters"
+              aria-label={`${day.name} event posters in chronological order`}
               data-gallery
               onFocus={(event) => {
-                // Tabbing to a poster brings it to centre stage.
                 const slot = Number(event.target.dataset.slot);
                 if (slot < count && event.target.matches(":focus-visible")) scrollToIndex(slot);
               }}
@@ -154,23 +177,14 @@ export function FeaturedStage({
                   <path d={spiralPath(compact)} />
                 </svg>
               )}
-              {look === "rang" && (
-                <div className={styles.tunnel} aria-hidden="true">
-                  {frames.map(({ frame, style }) => (
-                    <i key={frame} data-frame={frame} style={style} />
-                  ))}
-                </div>
-              )}
-              {(look === "gallery" || look === "stack") && (
-                <div className={styles.ornament} aria-hidden="true" />
-              )}
+              {look === "gallery" && <div className={styles.ornament} aria-hidden="true" />}
               {slots.map(({ event, slot, duplicate }) => (
                 <PosterCard
-                  key={slot}
+                  key={`${day.id}-${slot}`}
                   event={event}
                   onOpen={onOpen}
                   className={styles.galleryPoster}
-                  style={openingPoses[look][slot]}
+                  style={openingPoses[slot]}
                   slot={slot}
                   duplicate={duplicate}
                 />

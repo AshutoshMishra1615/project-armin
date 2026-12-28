@@ -162,7 +162,7 @@ export function HeroIntro() {
     const animations: Animation[] = [];
     const clones: Element[] = [];
     const lifted: HTMLElement[] = [];
-    const skipEvents = ["pointerdown", "keydown", "wheel", "touchstart", "resize"] as const;
+    const skipEvents = ["resize"] as const;
     const skip = () => {
       video.pause();
       animations.forEach((animation) => animation.finish());

@@ -7,11 +7,11 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 const navFont = Patrick_Hand({ weight: "400", subsets: ["latin"] });
 
 export const navLinks = [
-  { label: "Home", home: "#home", faqs: "/" },
-  { label: "About", home: "#about-us", faqs: "/#about-us" },
-  { label: "Events", home: "#events", faqs: "/#events" },
-  { label: "FAQs", home: "/faqs", faqs: "#faqs" },
-  { label: "Sponsors", home: "#sponsors", faqs: "/#sponsors" },
+  { label: "Home", home: "#home", faqs: "/", events: "/" },
+  { label: "About", home: "#about-us", faqs: "/#about-us", events: "/#about-us" },
+  { label: "Events", home: "/events", faqs: "/events", events: "/events" },
+  { label: "FAQs", home: "/faqs", faqs: "#faqs", events: "/faqs" },
+  { label: "Sponsors", home: "#sponsors", faqs: "/#sponsors", events: "/#sponsors" },
 ] as const;
 
 /** Keep in step with the `phone` variant in globals.css. */
@@ -80,7 +80,7 @@ const itemClass = [
 const linkClass =
   "block px-[0.15rem] py-[0.6rem] hover:text-[#ffd56a] hover:underline focus-visible:text-[#ffd56a] focus-visible:underline wide:py-[calc(var(--center-u)*8.4)] phone:py-[0.6rem] phone:active:text-[#ffd56a] short-phone:py-[0.45rem]";
 
-export function SiteNav({ page }: { page: "home" | "faqs" }) {
+export function SiteNav({ page }: { page: "home" | "faqs" | "events" }) {
   const [open, setOpen] = useState(false);
   const [docked, setDocked] = useState(false);
   const [pastMain, setPastMain] = useState(false);
@@ -181,7 +181,12 @@ export function SiteNav({ page }: { page: "home" | "faqs" }) {
                 <li key={link.label} className={itemClass} style={{ "--i": index } as CSSProperties}>
                   <NavLink
                     href={href}
-                    aria-current={href === "#faqs" ? "page" : undefined}
+                    aria-current={
+                      (page === "faqs" && link.label === "FAQs") ||
+                      (page === "events" && link.label === "Events")
+                        ? "page"
+                        : undefined
+                    }
                     className={linkClass}
                     onClick={() => setOpen(false)}
                   >
