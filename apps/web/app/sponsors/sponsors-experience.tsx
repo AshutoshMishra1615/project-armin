@@ -1,10 +1,46 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { apiClient } from "../../lib/api";
 import { FolkLotusMotif, LotusCardBack } from "./card-artwork";
 import { SPONSOR_TIERS, type SponsorItem, type SponsorTier } from "./sponsors-data";
 import styles from "./sponsors.module.css";
+
+interface ServerSponsorRecord {
+  id: string;
+  name: string;
+  subtitle: string | null;
+  role: string | null;
+  tier: "PLATINUM" | "GOLD" | "PARTNER";
+  size: "lg" | "md" | "sm";
+  priority: number;
+}
+
+function buildTiersFromServer(records: ServerSponsorRecord[]): SponsorTier[] {
+  const toItem = (r: ServerSponsorRecord): SponsorItem => ({
+    name: r.name,
+    subtitle: r.subtitle ?? undefined,
+    role: r.role ?? undefined,
+    size: r.size ?? "md",
+  });
+
+  const platinum = records.filter((r) => r.tier === "PLATINUM").map(toItem);
+  const gold = records.filter((r) => r.tier === "GOLD").map(toItem);
+  const partners = records.filter((r) => r.tier === "PARTNER").map(toItem);
+
+  const tiers: SponsorTier[] = [];
+  if (platinum.length > 0) {
+    tiers.push({ id: "platinum", title: "Platinum Sponsor", columns: 1, scrollVh: 165, items: platinum });
+  }
+  if (gold.length > 0) {
+    tiers.push({ id: "gold", title: "Gold Sponsors", columns: 4, scrollVh: 210, items: gold });
+  }
+  if (partners.length > 0) {
+    tiers.push({ id: "partners", title: "Our Partners", columns: 5, scrollVh: 230, items: partners });
+  }
+  return tiers.length > 0 ? tiers : SPONSOR_TIERS;
+}
 
 const clamp = (value: number, min = 0, max = 1) =>
   Math.min(max, Math.max(min, value));
@@ -85,6 +121,7 @@ function tierGridClass(columns: SponsorTier["columns"]) {
 }
 
 export function SponsorsExperience() {
+  const [tiers, setTiers] = useState<SponsorTier[]>(SPONSOR_TIERS);
   const pageRef = useRef<HTMLElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
   const runwayRefs = useRef<(HTMLElement | null)[]>([]);
@@ -92,6 +129,28 @@ export function SponsorsExperience() {
     SPONSOR_TIERS.map(() => []),
   );
   const cueRefs = useRef<(HTMLSpanElement | null)[]>([]);
+
+  useEffect(() => {
+    let cancelled = false;
+    apiClient
+      .get<ServerSponsorRecord[]>("/sponsors", {
+        params: { festID: "nitrutsav-2027" },
+      })
+      .then((res) => {
+        if (cancelled) return;
+        if (Array.isArray(res.data) && res.data.length > 0) {
+          const next = buildTiersFromServer(res.data);
+          cardRefs.current = next.map(() => []);
+          setTiers(next);
+        }
+      })
+      .catch(() => {
+        // Fall back to static SPONSOR_TIERS when API is offline
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     const page = pageRef.current;
@@ -120,9 +179,9 @@ export function SponsorsExperience() {
     let rafId = 0;
     let lastOverall = "";
     let lastFooterFade = "";
-    const lastFlips = SPONSOR_TIERS.map(() => [] as string[]);
-    const lastLifts = SPONSOR_TIERS.map(() => [] as string[]);
-    const lastCues = SPONSOR_TIERS.map(() => "");
+    const lastFlips = tiers.map(() => [] as string[]);
+    const lastLifts = tiers.map(() => [] as string[]);
+    const lastCues = tiers.map(() => "");
 
     const update = () => {
       rafId = 0;
@@ -151,7 +210,7 @@ export function SponsorsExperience() {
         }
       }
 
-      SPONSOR_TIERS.forEach((tier, tierIdx) => {
+      tiers.forEach((tier, tierIdx) => {
         const runway = runwayRefs.current[tierIdx];
         const cards = cardRefs.current[tierIdx] ?? [];
         const cue = cueRefs.current[tierIdx];
@@ -194,7 +253,7 @@ export function SponsorsExperience() {
 
         if (cue) {
           const nextCue =
-            tierIdx === SPONSOR_TIERS.length - 1
+            tierIdx === tiers.length - 1
               ? allFlipped
                 ? "↑ Scroll Back"
                 : "↓ Scroll To Reveal"
@@ -232,7 +291,7 @@ export function SponsorsExperience() {
       reduced.removeEventListener("change", schedule);
       mobile.removeEventListener("change", schedule);
     };
-  }, []);
+  }, [tiers]);
 
   return (
     <main ref={pageRef} className={styles.page} aria-label="Sponsors">
@@ -264,8 +323,8 @@ export function SponsorsExperience() {
         />
       </div>
 
-      {SPONSOR_TIERS.map((tier, tierIdx) => {
-        const isLast = tierIdx === SPONSOR_TIERS.length - 1;
+      {tiers.map((tier, tierIdx) => {
+        const isLast = tierIdx === tiers.length - 1;
         return (
           <section
             key={tier.id}

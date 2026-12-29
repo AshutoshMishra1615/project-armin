@@ -48,7 +48,7 @@ export function EventDialog({
 
           <div className={styles.body}>
             <div className={styles.badges}>
-              <span className={styles.dayBadge}>Day {selected.day}</span>
+              {selected.day && <span className={styles.dayBadge}>Day {selected.day}</span>}
               <span className={styles.categoryBadge}>{selected.label}</span>
             </div>
 
@@ -76,23 +76,25 @@ export function EventDialog({
             )}
 
             <div className={styles.metaGrid}>
-              <div className={styles.metaChip}>
-                <svg
-                  viewBox="0 0 24 24"
-                  className={styles.metaIcon}
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  aria-hidden="true"
-                >
-                  <circle cx="12" cy="12" r="9" />
-                  <path d="M12 7v5l3 2" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                <div>
-                  <span className={styles.metaLabel}>Time</span>
-                  <strong className={styles.metaValue}>{selected.time}</strong>
+              {selected.time && (
+                <div className={styles.metaChip}>
+                  <svg
+                    viewBox="0 0 24 24"
+                    className={styles.metaIcon}
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v5l3 2" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                  <div>
+                    <span className={styles.metaLabel}>Time</span>
+                    <strong className={styles.metaValue}>{selected.time}</strong>
+                  </div>
                 </div>
-              </div>
+              )}
 
               <div className={styles.metaChip}>
                 <svg
