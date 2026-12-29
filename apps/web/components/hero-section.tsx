@@ -212,7 +212,7 @@ const ctaLabelClass =
 const units = (value: number) => `calc(var(--u) * ${value.toFixed(1)})`;
 
 const titleImage = {
-  src: "/images/hero/nitrutsav-title.png",
+  src: "/images/hero/nitrutsav-title.PNG",
   width: 947,
   height: 468,
   priority: true,
