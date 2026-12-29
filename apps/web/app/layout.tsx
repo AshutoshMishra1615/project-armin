@@ -5,6 +5,7 @@ import {
   Athiti,
   Bakbak_One,
 } from "next/font/google";
+import { ClickBurst } from "../components/ClickBurst";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -36,9 +37,9 @@ const bakbakOne = Bakbak_One({
 });
 
 export const metadata: Metadata = {
-  title: "NITRUTSAV 2026 | About Us",
+  title: "NITRUTSAV 2027",
   description:
-    "NITRUTSAV 2026 — A celebration of Indian Maximalism, culture, creativity, and chaos at NIT Rourkela.",
+    "NITRUTSAV 2027 — A celebration of Indian Maximalism, culture, creativity, and chaos at NIT Rourkela.",
 };
 
 export default function RootLayout({
@@ -54,6 +55,7 @@ export default function RootLayout({
       className={`${plusJakarta.variable} ${notoSerifDevanagari.variable} ${athiti.variable} ${bakbakOne.variable}`}
     >
       <body className="min-h-screen bg-[#F5E6C4] font-sans text-[#231815] antialiased">
+        <ClickBurst />
         {children}
       </body>
     </html>

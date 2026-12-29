@@ -1,0 +1,466 @@
+.page {
+  position: relative;
+  width: 100%;
+  background: #610a0d;
+  color: #f9eccb;
+  overflow-x: clip;
+}
+
+/* Official Figma crimson mandala + floral flank background pinned behind all stages */
+.ambientDecor {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  margin-bottom: -100svh;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.bgArtwork {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  transform: scale(calc(1 + var(--sponsors-progress, 0) * 0.04));
+  will-change: transform;
+}
+
+.bgVignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 86% 78% at 50% 50%,
+    rgba(110, 12, 14, 0) 35%,
+    rgba(42, 4, 6, 0.52) 100%
+  );
+}
+
+/* Ornate lotus/citrus/jhumka toran garland flush at the very top with no padding or margin */
+.toranWrap {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 1;
+  width: min(88vw, 62rem);
+  margin: 0;
+  padding: 0;
+  transform: translateX(-50%);
+  pointer-events: none;
+  filter: drop-shadow(0 8px 16px rgba(24, 2, 4, 0.42));
+}
+
+.toranImg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Each tier owns a tall scroll runway so its cards flip smoothly on scroll. */
+.tierRunway {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.tierStage {
+  position: sticky;
+  top: 0;
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.4rem, 3.5svh, 2.75rem);
+  padding: clamp(5.75rem, 12svh, 8rem) clamp(1rem, 4vw, 4rem) clamp(3.25rem, 6.5svh, 4.75rem);
+}
+
+.tierHeader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.75rem, 2.2vw, 2rem);
+  width: 100%;
+  max-width: 68rem;
+}
+
+.tierLine {
+  flex: 1;
+  max-width: 10rem;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(244, 199, 98, 0.68));
+}
+
+.tierLineRight {
+  background: linear-gradient(to left, transparent, rgba(244, 199, 98, 0.68));
+}
+
+.tierTitle {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 4.2vw, 3.6rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: #f8e6bd;
+  text-align: center;
+  text-shadow: 0 3px 16px rgba(24, 2, 4, 0.58);
+  white-space: nowrap;
+  transition: text-shadow 0.25s ease, scale 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+:global(html:not([data-navbar-visible="true"])) .tierTitle:hover {
+  scale: 1.03;
+  text-shadow: 0 3px 22px rgba(244, 199, 98, 0.55);
+}
+
+/* Card rows matching Kamal-Reveal-v2: 1 centered, 4-across, 5-across. */
+.cardGrid {
+  display: grid;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 82rem;
+  gap: clamp(0.9rem, 2.1vw, 2.2rem);
+  perspective: 1400px;
+}
+
+.cols1 {
+  grid-template-columns: minmax(0, min(72vw, 20.5rem));
+}
+
+.cols4 {
+  grid-template-columns: repeat(4, minmax(0, 16.25rem));
+}
+
+.cols5 {
+  grid-template-columns: repeat(5, minmax(0, 14.25rem));
+}
+
+/* Matches Kamal-Card-Back's exact 760x1064 (5:7) ratio */
+.cardSlot {
+  perspective: 1400px;
+  aspect-ratio: 5 / 7;
+  width: 100%;
+  --flip: 0deg;
+  --lift: 1;
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  transition: scale 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+:global(html:not([data-navbar-visible="true"])) .cardSlot:hover {
+  scale: 1.035;
+}
+
+:global(html:not([data-navbar-visible="true"])) .cardSlot:active {
+  scale: 0.96;
+  transition-duration: 0.08s;
+}
+
+.cardInner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform:
+    rotateY(calc(var(--flip) + var(--tilt-y)))
+    rotateX(var(--tilt-x))
+    scale(var(--lift));
+  will-change: transform;
+  transition: transform 0.08s linear;
+}
+
+.cardFace {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: clamp(0.6rem, 1vw, 0.9rem);
+  overflow: hidden;
+  box-shadow:
+    0 20px 40px rgba(18, 2, 3, 0.55),
+    0 2px 0 rgba(255, 224, 140, 0.5);
+}
+
+.cardBack {
+  transform: rotateY(0deg);
+  background: #0a1f56;
+}
+
+/* Revealed card front layered over Figma's enhanced_paisley_background (node 269:32) */
+.cardFront {
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7.5% 8%;
+  background:
+    linear-gradient(155deg, rgba(255, 249, 236, 0.86) 0%, rgba(246, 232, 200, 0.9) 100%),
+    url("/assets/sponsors/paisley-cream.webp") center / cover no-repeat;
+  border: clamp(3px, 0.35vw, 5px) solid #e9b94c;
+  color: #5d0a12;
+  text-align: center;
+}
+
+/* Inner ornamental hairline border + crimson corner diamonds */
+.cardInnerBorder {
+  position: absolute;
+  inset: 4.5%;
+  border: 1.5px solid #1b736c;
+  border-radius: clamp(0.35rem, 0.6vw, 0.5rem);
+  pointer-events: none;
+}
+
+.cardInnerBorder::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(201, 145, 38, 0.72);
+  border-radius: inherit;
+}
+
+.diamond {
+  position: absolute;
+  width: clamp(6px, 0.62vw, 9px);
+  height: clamp(6px, 0.62vw, 9px);
+  background: #a51824;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.diamondTL { top: 6.5%; left: 7.5%; }
+.diamondTR { top: 6.5%; right: 7.5%; }
+.diamondBL { bottom: 6.5%; left: 7.5%; }
+.diamondBR { bottom: 6.5%; right: 7.5%; }
+
+:global(html:not([data-navbar-visible="true"])) .cardSlot:hover .cardFace {
+  box-shadow:
+    0 24px 48px rgba(18, 2, 3, 0.62),
+    0 0 24px rgba(244, 199, 98, 0.32),
+    0 2px 0 rgba(255, 224, 140, 0.8);
+}
+
+:global(html:not([data-navbar-visible="true"])) .cardSlot:hover .cardBody {
+  transform: scale(1.04);
+}
+
+.cardBody {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding-inline: 0.25rem;
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.sponsorName {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  color: #5d0a12;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+.sizeLg {
+  font-size: clamp(1.7rem, 2.65vw, 2.5rem);
+}
+
+.sizeMd {
+  font-size: clamp(1.28rem, 2vw, 2.1rem);
+}
+
+.sizeSm {
+  font-size: clamp(1.02rem, 1.5vw, 1.55rem);
+}
+
+.sponsorSubtitle {
+  margin: 0.2rem 0 0;
+  max-width: 14ch;
+  font-size: clamp(0.6rem, 0.76vw, 0.76rem);
+  font-weight: 600;
+  line-height: 1.3;
+  color: #165e59;
+}
+
+.sponsorRole {
+  margin: 0.2rem 0 0;
+  font-size: clamp(0.62rem, 0.78vw, 0.78rem);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #165e59;
+}
+
+/* Hover shimmer once flipped */
+.cardFront::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 232, 166, 0.36) 50%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+:global(html:not([data-navbar-visible="true"])) .cardSlot:hover .cardFront::after {
+  transform: translateX(120%);
+}
+
+/* Scroll cue at bottom center of stage */
+.cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.25rem;
+  padding: 0.4rem 0.9rem;
+  background: transparent;
+  border: 0;
+  color: rgba(249, 232, 189, 0.88);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: clamp(0.65rem, 0.8vw, 0.78rem);
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.cueButton {
+  pointer-events: auto;
+}
+
+:global(html:not([data-navbar-visible="true"])) .cueButton:hover {
+  color: #fff;
+  transform: translateY(-2.5px) scale(1.05);
+  text-shadow: 0 0 12px rgba(244, 199, 98, 0.55);
+}
+
+:global(html:not([data-navbar-visible="true"])) .cueButton:active {
+  transform: translateY(1px) scale(0.94);
+  transition-duration: 0.08s;
+}
+
+/* Thin golden scroll progress bar fixed at bottom edge */
+.progressTrack {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  height: 3px;
+  background: rgba(255, 236, 196, 0.14);
+  pointer-events: none;
+}
+
+.progressFill {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(var(--sponsors-progress, 0));
+  background: linear-gradient(90deg, #e7a935 0%, #fce08b 100%);
+  box-shadow: 0 0 10px rgba(244, 199, 98, 0.65);
+}
+
+/* Responsive layouts */
+@media (max-width: 1023px) {
+  .cols4 {
+    grid-template-columns: repeat(2, minmax(0, 14rem));
+  }
+
+  .cols5 {
+    grid-template-columns: repeat(3, minmax(0, 12.25rem));
+  }
+}
+
+@media (max-width: 639px) {
+  .tierRunway {
+    height: auto !important;
+  }
+
+  .tierStage {
+    position: relative;
+    min-height: auto;
+    padding: 5.5rem 1.1rem 3.5rem;
+    gap: 1.5rem;
+  }
+
+  .tierTitle {
+    white-space: normal;
+  }
+
+  .tierLine {
+    max-width: 3rem;
+  }
+
+  .cols1 {
+    grid-template-columns: minmax(0, 16.5rem);
+  }
+
+  .cols4,
+  .cols5 {
+    grid-template-columns: repeat(2, minmax(0, 11rem));
+    gap: 0.9rem;
+  }
+
+  .cardSlot {
+    --flip: 180deg !important;
+    --lift: 1 !important;
+    --tilt-x: 0deg !important;
+    --tilt-y: 0deg !important;
+  }
+
+  .toranWrap,
+  .progressTrack,
+  .cue {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tierRunway {
+    height: auto !important;
+  }
+
+  .tierStage {
+    position: relative;
+    min-height: auto;
+    padding-block: 5.5rem 4rem;
+  }
+
+  .bgArtwork {
+    transform: none !important;
+  }
+
+  .cardSlot {
+    --flip: 180deg !important;
+    --lift: 1 !important;
+    --tilt-x: 0deg !important;
+    --tilt-y: 0deg !important;
+    scale: 1 !important;
+    transition: none !important;
+  }
+
+  .cardInner,
+  .cardBody,
+  .tierTitle,
+  .cardFront::after {
+    transition: none !important;
+  }
+
+  .progressTrack,
+  .cue {
+    display: none;
+  }
+}

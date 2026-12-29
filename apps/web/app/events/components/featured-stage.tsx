@@ -79,7 +79,7 @@ export function FeaturedStage({
           <div className={styles.heading}>
             <div>
               <p className={`${sharedStyles.eyebrow} ${sharedStyles.darkEyebrow}`}>
-                <span lang="hi">कार्यक्रम</span> <span>/</span> NITRUTSAV ’26
+                <span lang="hi">कार्यक्रम</span> <span>/</span> NITRUTSAV ’27
               </p>
               <h1 className={styles.stageTitle}>{day.name}</h1>
             </div>

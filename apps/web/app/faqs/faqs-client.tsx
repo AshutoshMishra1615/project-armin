@@ -1,10 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { LazyFooter } from "../../components/footer/LazyFooter";
-import { SiteNav } from "../../components/site-nav";
+import { EnvelopeShell } from "../../components/EnvelopeShell";
+import { Navbar } from "../../components/Navbar";
 
 const categories = ["All", "General", "Registration", "Stay & Travel", "Contact"] as const;
 type Category = (typeof categories)[number];
@@ -12,7 +13,7 @@ type Panel = "About" | "Events" | "Sponsors" | "Register";
 
 const events = ["Breakbeats", "Footloose", "Fashionista", "Open Mic"];
 const ticker =
-  "✦ NITRUTSAV 2026 ✦ NIT ROURKELA ✦ INDIAN MAXIMALISM ✦ BREAKBEATS ✦ FOOTLOOSE ✦ FASHIONISTA ✦ OPEN MIC ";
+  "✦ NITRUTSAV 2027 ✦ NIT ROURKELA ✦ INDIAN MAXIMALISM ✦ BREAKBEATS ✦ FOOTLOOSE ✦ FASHIONISTA ✦ OPEN MIC ";
 const about =
   "The annual cultural fest of NIT Rourkela, organised by the students of the Student Activity Centre.";
 const maps =
@@ -90,7 +91,7 @@ function Action({
     <button
       type="button"
       onClick={onClick}
-      className={`inline-flex min-h-11 items-center justify-center rounded-full border-2 px-[1.85rem] py-[0.72rem] font-display text-[max(14px,1.08rem)] leading-normal tracking-[0.04em] transition-[transform,box-shadow,background-color,border-color] duration-200 hover:-translate-y-0.5 active:translate-y-0 ${
+      className={`inline-flex min-h-11 items-center justify-center rounded-full border-2 px-[1.85rem] py-[0.72rem] font-display text-[max(14px,1.08rem)] leading-normal tracking-[0.04em] transition-[transform,box-shadow,background-color,border-color] duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 hover:scale-[1.03] active:translate-y-0.5 active:scale-[0.94] active:duration-75 ${
         tone === "wine"
           ? "border-[#E8B23A] bg-gradient-to-b from-[#9E1624] via-[#6B1522] to-[#4A0D10] text-[#FFF5E0] shadow-[0_4px_0_#3A090C,0_8px_18px_rgba(74,13,16,0.28)] hover:shadow-[0_6px_0_#3A090C,0_10px_22px_rgba(74,13,16,0.34)]"
           : "border-[#850B18] bg-gradient-to-b from-[#F5D374] via-[#E8B23A] to-[#C88D2B] text-[#231815] shadow-[0_4px_0_#6B1522,0_8px_18px_rgba(107,21,34,0.22)] hover:shadow-[0_6px_0_#6B1522,0_10px_22px_rgba(107,21,34,0.28)]"
@@ -131,7 +132,7 @@ function FaqItem({
           aria-expanded={open}
           aria-controls={`answer-${index}`}
           onClick={toggle}
-          className="flex min-h-11 w-full items-center gap-[0.95rem] rounded-[1rem] px-[1.35rem] py-[1rem] text-left font-display text-[1.28rem] leading-[1.28] text-[#231815] sm:px-[1.6rem] sm:py-[1.2rem] sm:text-[1.42rem]"
+          className="group/q flex min-h-11 w-full items-center gap-[0.95rem] rounded-[1rem] px-[1.35rem] py-[1rem] text-left font-display text-[1.28rem] leading-[1.28] text-[#231815] transition-transform duration-150 active:scale-[0.985] sm:px-[1.6rem] sm:py-[1.2rem] sm:text-[1.42rem]"
         >
           <span
             aria-hidden="true"
@@ -151,7 +152,7 @@ function FaqItem({
           </span>
           <span
             aria-hidden="true"
-            className={`grid size-[2.35rem] shrink-0 place-items-center rounded-full border-2 font-body text-[1.45rem] leading-none transition-[transform,background-color,color] duration-250 ease-out ${
+            className={`grid size-[2.35rem] shrink-0 place-items-center rounded-full border-2 font-body text-[1.45rem] leading-none transition-[transform,background-color,color] duration-250 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover/q:scale-110 ${
               open
                 ? "rotate-180 border-[#F2CC6B] bg-[#6B1522] text-[#F5D374]"
                 : "border-[#C88D2B] bg-[#4A0D10] text-[#FFF5E0]"
@@ -236,9 +237,12 @@ export default function FaqsClient() {
     .filter((item) => category === "All" || item.category === category);
 
   return (
-    <div
-      id="top"
-      className="relative min-h-dvh overflow-x-clip bg-[#F5E6C4] font-body text-[#231815]"
+    <>
+      <Navbar />
+      <EnvelopeShell>
+        <div
+          id="top"
+          className="relative min-h-dvh overflow-x-clip bg-[#F5E6C4] font-body text-[#231815]"
       style={{
         backgroundImage:
           "linear-gradient(180deg, rgba(245,230,196,0.92) 0%, rgba(245,227,190,0.88) 55%, rgba(245,230,196,0.96) 100%), url('/assets/about/parchment-bg.jpg')",
@@ -251,32 +255,37 @@ export default function FaqsClient() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-[44rem] overflow-hidden"
       >
-        <img
+        <Image
           src="/assets/footer/mandala-watermark.png"
           alt=""
+          width={2000}
+          height={940}
+          sizes="(max-width: 900px) 92vw, 52rem"
           draggable={false}
           className="absolute left-1/2 -top-16 w-[min(92vw,52rem)] -translate-x-1/2 object-contain opacity-35"
         />
-        <img
+        <Image
           src="/assets/footer/corner-left.png"
           alt=""
+          width={1430}
+          height={984}
+          sizes="(max-width: 600px) 7.5rem, (max-width: 1440px) 20vw, 18rem"
           draggable={false}
           className="absolute left-0 top-0 w-[clamp(7.5rem,20vw,18rem)] object-contain opacity-90"
         />
-        <img
+        <Image
           src="/assets/footer/corner-right.png"
           alt=""
+          width={1107}
+          height={918}
+          sizes="(max-width: 600px) 6.5rem, (max-width: 1440px) 17vw, 15rem"
           draggable={false}
           className="absolute right-0 top-0 w-[clamp(6.5rem,17vw,15rem)] object-contain opacity-90"
         />
       </div>
 
-      <header className="pointer-events-none sticky top-0 z-40 py-[min(1rem,1vw)] wide:[--center-u:min(100vw/937,100svh/462)] phone:pt-[max(1rem,env(safe-area-inset-top))] phone:pb-4">
-        <SiteNav page="faqs" />
-      </header>
-
       {/* Ornate Royal Maroon & Gold Marquee Strip */}
-      <div className="relative overflow-hidden border-y-2 border-[#E8B23A] bg-gradient-to-r from-[#4A0D10] via-[#6B1522] to-[#4A0D10] py-[0.58rem] font-display text-[1.12rem] leading-normal tracking-[0.1em] text-[#F5D374] shadow-[0_4px_14px_rgba(74,13,16,0.22)]">
+      <div className="relative mt-[4.5rem] overflow-hidden border-y-2 border-[#E8B23A] bg-gradient-to-r from-[#4A0D10] via-[#6B1522] to-[#4A0D10] py-[0.58rem] font-display text-[1.12rem] leading-normal tracking-[0.1em] text-[#F5D374] shadow-[0_4px_14px_rgba(74,13,16,0.22)] sm:mt-[6rem]">
         <div className="flex w-max gap-4 whitespace-nowrap">
           <span>{ticker}</span>
           <span aria-hidden="true">{ticker}</span>
@@ -292,7 +301,7 @@ export default function FaqsClient() {
               <span aria-hidden="true" className="text-[#C88D2B]">
                 ❖
               </span>
-              NIT Rourkela’s · 2026
+              NIT Rourkela’s · 2027
               <span aria-hidden="true" className="text-[#C88D2B]">
                 ❖
               </span>
@@ -327,7 +336,7 @@ export default function FaqsClient() {
             <div className="mt-[1.7rem] flex flex-wrap items-center gap-[0.9rem]">
               <Link
                 href="/events"
-                className="inline-flex min-h-11 items-center justify-center rounded-full border-2 border-[#E8B23A] bg-gradient-to-b from-[#9E1624] via-[#6B1522] to-[#4A0D10] px-[1.85rem] py-[0.72rem] font-display text-[max(14px,1.08rem)] leading-normal tracking-[0.04em] text-[#FFF5E0] shadow-[0_4px_0_#3A090C,0_8px_18px_rgba(74,13,16,0.28)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_6px_0_#3A090C,0_10px_22px_rgba(74,13,16,0.34)] active:translate-y-0"
+                className="inline-flex min-h-11 items-center justify-center rounded-full border-2 border-[#E8B23A] bg-gradient-to-b from-[#9E1624] via-[#6B1522] to-[#4A0D10] px-[1.85rem] py-[0.72rem] font-display text-[max(14px,1.08rem)] leading-normal tracking-[0.04em] text-[#FFF5E0] shadow-[0_4px_0_#3A090C,0_8px_18px_rgba(74,13,16,0.28)] transition-[transform,box-shadow] duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 hover:scale-[1.03] hover:shadow-[0_6px_0_#3A090C,0_10px_22px_rgba(74,13,16,0.34)] active:translate-y-0.5 active:scale-[0.94] active:duration-75"
               >
                 Explore events
               </Link>
@@ -338,14 +347,17 @@ export default function FaqsClient() {
             <a
               href="#contact"
               aria-label="पूछो! Go to contact information"
-              className="absolute top-[3.4rem] right-6 hidden min-h-11 rotate-6 items-center rounded-2xl border-2 border-[#850B18] bg-gradient-to-b from-[#F9DE8A] via-[#E8B23A] to-[#C88D2B] px-[1.4rem] py-[0.55rem] font-display text-[1.9rem] leading-normal text-[#4A0D10] shadow-[0_5px_0_#6B1522,0_12px_22px_rgba(74,13,16,0.22)] outline-1 outline-offset-[-5px] outline-[#FFF5E0]/65 transition-transform duration-200 hover:scale-105 hover:rotate-3 sm:inline-flex lg:top-[5.2rem] lg:right-[7.5rem] lg:text-[2.25rem]"
+              className="absolute top-[3.4rem] right-6 hidden min-h-11 rotate-6 items-center rounded-2xl border-2 border-[#850B18] bg-gradient-to-b from-[#F9DE8A] via-[#E8B23A] to-[#C88D2B] px-[1.4rem] py-[0.55rem] font-display text-[1.9rem] leading-normal text-[#4A0D10] shadow-[0_5px_0_#6B1522,0_12px_22px_rgba(74,13,16,0.22)] outline-1 outline-offset-[-5px] outline-[#FFF5E0]/65 transition-transform duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-108 hover:rotate-2 active:scale-95 active:rotate-0 active:duration-75 sm:inline-flex lg:top-[5.2rem] lg:right-[7.5rem] lg:text-[2.25rem]"
             >
               <span lang="hi">पूछो!</span>
             </a>
 
-            <img
+            <Image
               src="/assets/footer/lotus-divider.png"
               alt=""
+              width={1999}
+              height={617}
+              sizes="(max-width: 480px) 62vw, 18rem"
               aria-hidden="true"
               draggable={false}
               className="mt-8 h-auto w-[min(18rem,62%)] object-contain opacity-90"
@@ -380,7 +392,7 @@ export default function FaqsClient() {
                         item === "All" ? 0 : faqs.findIndex((faq) => faq.category === item),
                       );
                     }}
-                    className={`min-h-11 rounded-full border-2 px-[1.3rem] py-[0.55rem] text-center font-label text-[max(14px,0.98rem)] leading-normal font-semibold tracking-[0.03em] transition-[transform,background-color,border-color,color,box-shadow] duration-200 ${
+                    className={`min-h-11 rounded-full border-2 px-[1.3rem] py-[0.55rem] text-center font-label text-[max(14px,0.98rem)] leading-normal font-semibold tracking-[0.03em] transition-[transform,background-color,border-color,color,box-shadow] duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-[1.03] active:scale-[0.93] active:duration-75 ${
                       active
                         ? "border-[#E8B23A] bg-gradient-to-b from-[#850B18] to-[#4A0D10] text-[#FFF5E0] shadow-[0_3px_0_#3A090C]"
                         : "border-[#C88D2B] bg-[#FFF6E2]/90 text-[#4A0D10] hover:-translate-y-0.5 hover:border-[#850B18] hover:bg-[#F9DF9B]"
@@ -402,11 +414,14 @@ export default function FaqsClient() {
                 id="contact"
                 tabIndex={-1}
                 aria-labelledby="contact-title"
-                className="relative order-2 w-full max-w-[20.5rem] scroll-mt-28 -rotate-1 overflow-hidden rounded-[1.35rem] border-2 border-[#E8B23A] bg-gradient-to-b from-[#7E1220] via-[#5E0E17] to-[#3E090E] p-[1.85rem] text-[#FBF4E5] shadow-[0_7px_0_#2D0609,0_16px_30px_rgba(74,13,16,0.28)] outline-1 outline-offset-[-8px] outline-[#F2CC6B]/55 md:order-0"
+                className="relative order-2 w-full max-w-[20.5rem] scroll-mt-28 -rotate-1 overflow-hidden rounded-[1.35rem] border-2 border-[#E8B23A] bg-gradient-to-b from-[#7E1220] via-[#5E0E17] to-[#3E090E] p-[1.85rem] text-[#FBF4E5] shadow-[0_7px_0_#2D0609,0_16px_30px_rgba(74,13,16,0.28)] outline-1 outline-offset-[-8px] outline-[#F2CC6B]/55 transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 hover:rotate-0 hover:shadow-[0_11px_0_#2D0609,0_22px_38px_rgba(74,13,16,0.34)] md:order-0"
               >
-                <img
+                <Image
                   src="/assets/footer/mandala-watermark.png"
                   alt=""
+                  width={2000}
+                  height={940}
+                  sizes="12rem"
                   aria-hidden="true"
                   draggable={false}
                   className="pointer-events-none absolute -right-14 -bottom-14 w-48 object-contain opacity-20"
@@ -427,12 +442,24 @@ export default function FaqsClient() {
                     Still stuck? Reach the NITRUTSAV organising team directly.
                   </p>
                   <div className="my-4 h-px w-full bg-gradient-to-r from-[#E8B23A]/80 via-[#F5D374]/40 to-transparent" />
-                  <p className="font-label text-[max(14px,1rem)] leading-[1.8] font-semibold text-[#F5D374]">
-                    [Coordinator name]
-                    <br />
-                    [+91 00000 00000]
-                    <br />
-                    [email@nitrkl.ac.in]
+                  <p className="font-label text-[max(14px,1rem)] leading-[1.7] font-semibold text-[#F5D374]">
+                    Aditya Tarafdar
+                    <span className="block text-[0.82em] font-normal text-[#F5E6C4]/85">
+                      Joint General Convenor
+                    </span>
+                    <a href="tel:+918260908977" className="hover:underline">
+                      +91 8260-908977
+                    </a>
+                    <span className="mt-2.5 block">Ayushman Pradhan</span>
+                    <span className="block text-[0.82em] font-normal text-[#F5E6C4]/85">
+                      Convenor
+                    </span>
+                    <a href="tel:+918093212193" className="hover:underline">
+                      +91 8093-212193
+                    </a>
+                    <span className="mt-2.5 block text-[0.9em] text-[#F5E6C4]/85">
+                      [email@nitrkl.ac.in]
+                    </span>
                   </p>
                 </div>
               </aside>
@@ -456,9 +483,12 @@ export default function FaqsClient() {
         {/* Royal Bottom CTA Banner */}
         <section className={`relative pb-6 ${gutters}`}>
           <div className="relative mx-auto flex max-w-6xl flex-col items-center gap-[0.9rem] overflow-hidden rounded-[1.75rem] border-2 border-[#E8B23A] bg-gradient-to-b from-[#6B1522] via-[#540D14] to-[#3B080D] px-6 py-[3.8rem] text-center text-[#FFF5E0] shadow-[0_8px_28px_rgba(74,13,16,0.28)] outline-1 outline-offset-[-10px] outline-[#F2CC6B]/45 sm:px-12 sm:py-[4.4rem]">
-            <img
+            <Image
               src="/assets/footer/mandala-watermark.png"
               alt=""
+              width={2000}
+              height={940}
+              sizes="(max-width: 640px) 90vw, 34rem"
               aria-hidden="true"
               draggable={false}
               className="pointer-events-none absolute top-1/2 left-1/2 w-[min(90%,34rem)] -translate-x-1/2 -translate-y-1/2 object-contain opacity-18"
@@ -474,9 +504,12 @@ export default function FaqsClient() {
                 Registration is one form. Choose your favourite events and come for the feeling.
               </p>
               <Action onClick={() => setPanel("Register")}>Register now</Action>
-              <img
+              <Image
                 src="/assets/footer/lotus-divider.png"
                 alt=""
+                width={1999}
+                height={617}
+                sizes="(max-width: 480px) 60vw, 14rem"
                 aria-hidden="true"
                 draggable={false}
                 className="mt-2 h-auto w-[min(14rem,60%)] object-contain opacity-90"
@@ -485,11 +518,8 @@ export default function FaqsClient() {
           </div>
         </section>
       </main>
-
-      {/* Shared Indian Maximalism Footer */}
-      <div className="w-full">
-        <LazyFooter />
-      </div>
+        </div>
+      </EnvelopeShell>
 
       {/* Preview Dialog */}
       <dialog
@@ -511,7 +541,7 @@ export default function FaqsClient() {
               type="button"
               onClick={() => dialog.current?.close()}
               aria-label="Close dialog"
-              className="grid size-10 shrink-0 place-items-center rounded-full border border-[#E8B23A] bg-[#6B1522] text-2xl text-[#FFF5E0] transition-colors hover:bg-[#4A0D10]"
+              className="grid size-10 shrink-0 place-items-center rounded-full border border-[#E8B23A] bg-[#6B1522] text-2xl text-[#FFF5E0] transition-[transform,background-color] duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-110 hover:rotate-90 hover:bg-[#4A0D10] active:scale-90 active:duration-75"
             >
               ×
             </button>
@@ -562,7 +592,7 @@ export default function FaqsClient() {
                 {events.map((event) => (
                   <label
                     key={event}
-                    className="flex min-h-11 items-center gap-3 rounded-xl border border-[#C88D2B] bg-[#FFFBF0] px-3 text-[16px] text-[#231815] transition-colors has-checked:border-[#850B18] has-checked:bg-[#F9DF9B]"
+                    className="flex min-h-11 items-center gap-3 rounded-xl border border-[#C88D2B] bg-[#FFFBF0] px-3 text-[16px] text-[#231815] transition-[transform,border-color,background-color,box-shadow] duration-180 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 hover:border-[#850B18] hover:shadow-[0_4px_10px_rgba(107,21,34,0.12)] active:scale-[0.96] active:duration-75 has-checked:border-[#850B18] has-checked:bg-[#F9DF9B]"
                   >
                     <input
                       type="checkbox"
@@ -588,6 +618,6 @@ export default function FaqsClient() {
           )}
         </div>
       </dialog>
-    </div>
+    </>
   );
 }

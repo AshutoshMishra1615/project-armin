@@ -1,7 +1,7 @@
 "use client";
 
-import { FooterSection } from "./FooterSection";
+import { Footer } from "./Footer";
 
 export function LazyFooter() {
-  return <FooterSection />;
+  return <Footer />;
 }

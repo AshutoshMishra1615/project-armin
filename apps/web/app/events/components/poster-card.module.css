@@ -15,6 +15,21 @@
   box-shadow: 0 8px 18px #24100e24;
   text-align: left;
   cursor: pointer;
+  transition:
+    scale 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 220ms ease,
+    filter 220ms ease;
+}
+
+:global(html:not([data-navbar-visible="true"])) .poster:hover {
+  scale: 1.045;
+  box-shadow: 0 16px 32px #24100e42, 0 0 18px rgba(255, 196, 74, 0.3);
+  filter: brightness(1.03);
+}
+
+:global(html:not([data-navbar-visible="true"])) .poster:active {
+  scale: 0.95;
+  transition-duration: 80ms;
 }
 
 .poster::after {
@@ -79,6 +94,11 @@
   background-position: center;
   background-repeat: no-repeat;
   background-size: contain;
+  transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+:global(html:not([data-navbar-visible="true"])) .poster:hover .posterArtwork {
+  transform: scale(1.06);
 }
 
 .posterTitle {
@@ -112,4 +132,16 @@
 
 .marquee-reverse {
   transform: rotate(3deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poster,
+  .posterArtwork {
+    transition: none;
+    scale: 1;
+  }
+
+  .poster:hover .posterArtwork {
+    transform: none;
+  }
 }

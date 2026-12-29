@@ -7,7 +7,7 @@ import { ArtworkImage } from "../ArtworkImage";
 import { AboutUsTitle } from "./AboutUsTitle";
 
 /**
- * NITRUTSAV 2026 "About Us" section.
+ * NITRUTSAV 2027 "About Us" section.
  * Desktop (`md+`) uses a 16:9 aspect-ratio-locked canvas with `container-type: size`
  * so the parchment frame, folk-art illustrations, and typography scale together
  * proportionally to match the reference composition.
@@ -21,7 +21,7 @@ export function AboutUsSection() {
       className="relative w-full overflow-hidden bg-[#F5E6C4] pt-14 text-[#1F1410] md:pt-0"
     >
       <h2 id="about-us-heading" className="sr-only">
-        About Us — NITRUTSAV 2026
+        About Us — NITRUTSAV 2027
       </h2>
 
       {/* Desktop / Tablet Proportional Canvas */}
@@ -41,7 +41,7 @@ export function AboutUsSection() {
           src={nimbuMirchi}
           sizes="21vw"
           alt="Nazar Na Lage nimbu mirchi charm"
-          className="pointer-events-auto absolute z-10 h-auto origin-top cursor-pointer object-contain drop-shadow-[0_2px_4px_rgba(60,30,10,0.2)] transition-[transform,filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform hover:scale-[1.05] hover:rotate-[4deg] hover:drop-shadow-[0_6px_12px_rgba(60,30,10,0.28)] motion-reduce:transition-none motion-reduce:hover:transform-none"
+          className="pointer-events-auto absolute z-10 h-auto origin-top cursor-pointer object-contain drop-shadow-[0_2px_4px_rgba(60,30,10,0.2)] transition-[transform,filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform hover:scale-[1.05] hover:rotate-[4deg] hover:drop-shadow-[0_6px_12px_rgba(60,30,10,0.28)] active:scale-[0.96] active:rotate-[-2deg] active:duration-100 motion-reduce:transition-none motion-reduce:hover:transform-none"
           style={{
             left: "-1.5%",
             top: "19%",
@@ -51,7 +51,7 @@ export function AboutUsSection() {
 
         {/* Bottom-Left: Jamini Roy style woman illustration (facing right toward copy) */}
         <div
-          className="pointer-events-auto absolute z-10 origin-bottom cursor-pointer transition-[transform,filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform hover:scale-[1.03] hover:-translate-y-[0.5%] drop-shadow-[0_4px_8px_rgba(60,30,10,0.18)] hover:drop-shadow-[0_8px_16px_rgba(60,30,10,0.26)] motion-reduce:transition-none motion-reduce:hover:transform-none"
+          className="pointer-events-auto absolute z-10 origin-bottom cursor-pointer transition-[transform,filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform hover:scale-[1.03] hover:-translate-y-[0.5%] active:scale-[0.97] active:duration-100 drop-shadow-[0_4px_8px_rgba(60,30,10,0.18)] hover:drop-shadow-[0_8px_16px_rgba(60,30,10,0.26)] motion-reduce:transition-none motion-reduce:hover:transform-none"
           style={{
             left: "7.5%",
             bottom: "-1%",
@@ -71,7 +71,7 @@ export function AboutUsSection() {
           src={paniPuri}
           sizes="25.5vw"
           alt="Plate of pani puri"
-          className="pointer-events-auto absolute z-10 h-auto cursor-pointer object-contain drop-shadow-[0_4px_8px_rgba(60,30,10,0.22)] transition-[transform,filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform hover:scale-[1.06] hover:rotate-[4deg] hover:drop-shadow-[0_8px_16px_rgba(60,30,10,0.3)] motion-reduce:transition-none motion-reduce:hover:transform-none"
+          className="pointer-events-auto absolute z-10 h-auto cursor-pointer object-contain drop-shadow-[0_4px_8px_rgba(60,30,10,0.22)] transition-[transform,filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform hover:scale-[1.06] hover:rotate-[4deg] hover:drop-shadow-[0_8px_16px_rgba(60,30,10,0.3)] active:scale-[0.95] active:rotate-[-2deg] active:duration-100 motion-reduce:transition-none motion-reduce:hover:transform-none"
           style={{
             right: "-5.5%",
             top: "23%",
@@ -84,7 +84,7 @@ export function AboutUsSection() {
           src={chaiHand}
           sizes="28vw"
           alt="Mehndi hand holding a glass of masala chai"
-          className="pointer-events-auto absolute z-20 h-auto origin-bottom-right cursor-pointer object-contain drop-shadow-[0_4px_10px_rgba(60,30,10,0.25)] transition-[transform,filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform hover:scale-[1.05] hover:-translate-y-[0.5%] hover:-rotate-[2deg] hover:drop-shadow-[0_8px_18px_rgba(60,30,10,0.34)] motion-reduce:transition-none motion-reduce:hover:transform-none"
+          className="pointer-events-auto absolute z-20 h-auto origin-bottom-right cursor-pointer object-contain drop-shadow-[0_4px_10px_rgba(60,30,10,0.25)] transition-[transform,filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform hover:scale-[1.05] hover:-translate-y-[0.5%] hover:-rotate-[2deg] hover:drop-shadow-[0_8px_18px_rgba(60,30,10,0.34)] active:scale-[0.96] active:rotate-[1deg] active:duration-100 motion-reduce:transition-none motion-reduce:hover:transform-none"
           style={{
             right: "-2%",
             bottom: "-1%",
@@ -134,7 +134,7 @@ export function AboutUsSection() {
             >
               <p>
                 <strong className="font-bold text-[#1F1410]">
-                  NITRUTSAV 2026
+                  NITRUTSAV 2027
                 </strong>{" "}
                 is a celebration of everything that makes us vibrantly,
                 unapologetically desi. Embracing the spirit of{" "}
@@ -245,7 +245,7 @@ export function AboutUsSection() {
 
           <p>
             <strong className="font-bold text-[#1F1410]">
-              NITRUTSAV 2026
+              NITRUTSAV 2027
             </strong>{" "}
             is a celebration of everything that makes us vibrantly,
             unapologetically desi. Embracing the spirit of{" "}

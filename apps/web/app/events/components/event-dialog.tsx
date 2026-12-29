@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { RefObject } from "react";
 import type { FestivalEvent } from "../events-data";
 import { FireworksCanvas } from "./fireworks-canvas";
@@ -26,9 +27,12 @@ export function EventDialog({
 
       {selected && (
         <div className={styles.card}>
-          <img
+          <Image
             src="/assets/footer/mandala-watermark.png"
             alt=""
+            width={2000}
+            height={940}
+            sizes="240px"
             aria-hidden="true"
             draggable={false}
             className={styles.mandala}
@@ -58,12 +62,16 @@ export function EventDialog({
                 style={{ backgroundColor: selected.color }}
                 aria-hidden="true"
               >
-                <img
-                  src={selected.artwork}
-                  alt=""
-                  draggable={false}
-                  className={styles.artwork}
-                />
+                <div className={styles.artworkFrame}>
+                  <Image
+                    src={selected.artwork}
+                    alt=""
+                    fill
+                    sizes="(max-width: 540px) 85vw, 460px"
+                    draggable={false}
+                    className={styles.artwork}
+                  />
+                </div>
               </div>
             )}
 
@@ -111,9 +119,12 @@ export function EventDialog({
 
             <p className={styles.description}>{selected.description}</p>
 
-            <img
+            <Image
               src="/assets/footer/lotus-divider.png"
               alt=""
+              width={1999}
+              height={617}
+              sizes="170px"
               aria-hidden="true"
               draggable={false}
               className={styles.divider}

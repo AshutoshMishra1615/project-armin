@@ -467,11 +467,12 @@ export function HeroIntro() {
       arrive(find("hat-girl"), 107);
       arrive(find("and-she-lived"), 108);
       arrive(section.querySelector("h1"), 108, 9, 0.9);
-      play(section.querySelector("nav"), [
+      arrive(section.querySelector("[data-hero-cta]"), 111, 7, 0.92);
+      play(section.querySelector(".navbar") ?? document.querySelector(".navbar") ?? section.querySelector("nav"), [
         [106, { opacity: 0 }],
         [109, { opacity: 1 }],
       ]);
-      section.querySelectorAll("nav a").forEach((link, index) =>
+      (section.querySelector("nav") ? section : document).querySelectorAll(".navbar a, nav a").forEach((link, index) =>
         play(link, [
           [107 + index * 0.7, { opacity: 0 }],
           [109.5 + index * 0.7, { opacity: 1 }],

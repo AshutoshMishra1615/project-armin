@@ -1,22 +1,16 @@
-import { AboutUsSection } from "../components/about-us/AboutUsSection";
-import { LazyFooter } from "../components/footer/LazyFooter";
+import { EnvelopeShell } from "../components/EnvelopeShell";
 import { HeroSection } from "../components/hero-section";
+import { Navbar } from "../components/Navbar";
 
 export default function WebHomePage() {
   return (
-    <div className="flex min-h-screen flex-col bg-[#F5E6C4]">
-      <main className="flex min-h-screen flex-1 flex-col">
-        <HeroSection />
-        <AboutUsSection />
-
-        
-        
-      </main>
-
-      {/* True Footer anchored seamlessly below About Us, fading up into view */}
-      <div className="w-full">
-        <LazyFooter />
-      </div>
-    </div>
+    <>
+      <Navbar />
+      <EnvelopeShell>
+        <main className="flex flex-1 flex-col">
+          <HeroSection />
+        </main>
+      </EnvelopeShell>
+    </>
   );
 }

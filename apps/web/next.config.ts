@@ -4,6 +4,9 @@ const adminUrl = process.env.NEXT_PUBLIC_ADMIN_URL ?? "http://localhost:3001";
 
 const nextConfig: NextConfig = {
   transpilePackages: ["@repo/ui", "@repo/shared-types"],
+  images: {
+    formats: ["image/avif", "image/webp"],
+  },
   async redirects() {
     return [
       {

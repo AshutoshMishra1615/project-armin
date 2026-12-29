@@ -20,8 +20,8 @@ const yatra = Yatra_One({
 });
 
 export const metadata: Metadata = {
-  title: "Events | Nitrutsav ’26",
-  description: "Explore the Nitrutsav ’26 event lineup.",
+  title: "Events | Nitrutsav ’27",
+  description: "Explore the Nitrutsav ’27 event lineup.",
 };
 
 export default async function EventsPage({

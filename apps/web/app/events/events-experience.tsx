@@ -6,8 +6,8 @@ import { FeaturedStage } from "./components/featured-stage";
 import { days, defaultDay, isDayId } from "./events-data";
 import type { DayId, FestivalEvent } from "./events-data";
 import styles from "./components/events-experience.module.css";
-import { SiteNav } from "../../components/site-nav";
-import { LazyFooter } from "../../components/footer/LazyFooter";
+import { EnvelopeShell } from "../../components/EnvelopeShell";
+import { Navbar } from "../../components/Navbar";
 
 export function EventsExperience({ initialDay }: { initialDay: DayId }) {
   const [dayId, setDayId] = useState(initialDay);
@@ -41,23 +41,22 @@ export function EventsExperience({ initialDay }: { initialDay: DayId }) {
 
   return (
     <>
-      <header className="pointer-events-none fixed left-0 right-0 top-0 z-40 py-[min(1rem,1vw)] wide:[--center-u:min(100vw/937,100svh/462)] phone:pt-[max(1rem,env(safe-area-inset-top))] phone:pb-4">
-        <SiteNav page="events" />
-      </header>
-      <main className={styles.page}>
-        <FeaturedStage
-          day={day}
-          paused={selected !== null}
-          onDayChange={chooseDay}
-          onOpen={setSelected}
-        />
-        <EventDialog
-          selected={selected}
-          dialogRef={dialogRef}
-          onDismiss={() => setSelected(null)}
-        />
-      </main>
-      <LazyFooter />
+      <Navbar />
+      <EnvelopeShell>
+        <main className={styles.page}>
+          <FeaturedStage
+            day={day}
+            paused={selected !== null}
+            onDayChange={chooseDay}
+            onOpen={setSelected}
+          />
+          <EventDialog
+            selected={selected}
+            dialogRef={dialogRef}
+            onDismiss={() => setSelected(null)}
+          />
+        </main>
+      </EnvelopeShell>
     </>
   );
 }

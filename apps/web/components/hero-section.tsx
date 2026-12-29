@@ -1,10 +1,14 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { CSSProperties } from "react";
 import { HeroIntro } from "./hero-intro";
-import { SiteNav } from "./site-nav";
 import { ParallaxSection } from "./parallax-section";
 import { materials, type WindBody } from "./wind";
 import { WindField } from "./wind-field";
+
+/** Set this to the registration route or URL when registration opens. */
+const REGISTER_URL: string | null = null;
+const CTA_LABEL = REGISTER_URL ? "Register Now" : "Coming Soon";
 
 const FRAME = { width: 937, height: 462 };
 
@@ -144,27 +148,6 @@ const teaSteam: Part = {
   wind: { motion: "lean", pivot: [50, 26], sway: 15, period: 1.7, damping: 0.4, flutter: 1 },
 };
 
-/* The title's two bells and tassel, each cut at the single bead it hangs from. */
-const titlePendants: Part[] = [
-  {
-    name: "title-bell-left",
-    clip: "polygon(32.6% 79%, 35.05% 79%, 35.05% 81.6%, 39% 83%, 39% 97%, 29% 97%, 29% 83%, 32.6% 81.6%)",
-    wind: { ...materials.bell, pivot: [33.85, 78.3] },
-  },
-  {
-    name: "title-tassel",
-    clip: "polygon(48.9% 74.1%, 51.4% 74.1%, 51.4% 75.5%, 55.6% 75.5%, 55.6% 99%, 44.4% 99%, 44.4% 75.5%, 48.9% 75.5%)",
-    wind: { ...materials.bell, sway: 8, period: 1.75, flutter: 0.8, pivot: [50, 72.6] },
-  },
-  {
-    name: "title-bell-right",
-    clip: "polygon(64.95% 79%, 67.4% 79%, 67.4% 81.6%, 71% 83%, 71% 97%, 61.5% 97%, 61.5% 83%, 64.95% 81.6%)",
-    wind: { ...materials.bell, pivot: [66.15, 78.3] },
-  },
-];
-const TITLE_CLIP =
-  "polygon(0 0, 100% 0, 100% 79.2%, 64.95% 79.2%, 64.95% 81.5%, 55.6% 81.5%, 55.6% 75.6%, 51.4% 75.6%, 51.4% 74.3%, 48.9% 74.3%, 48.9% 75.6%, 44.4% 75.6%, 44.4% 81.5%, 35.05% 81.5%, 35.05% 79.2%, 0 79.2%)";
-
 /** Every element the wind can move, by its data-wind name. */
 const windBodies: Record<string, WindBody> = {
   // One great cloth behind everything: barely there, or the scene feels seasick.
@@ -172,7 +155,7 @@ const windBodies: Record<string, WindBody> = {
   nav: { motion: "swing", pivot: [50, 0], sway: 0.6, period: 3.4, damping: 0.2, flutter: 0.2, calmInUse: true },
   title: { motion: "swing", pivot: [50, 0], sway: 1.1, period: 4, damping: 0.2, flutter: 0.2 },
   ...Object.fromEntries(clusters.flatMap(({ art }) => art.map(({ file, wind }) => [file, wind]))),
-  ...Object.fromEntries([teaSteam, ...titlePendants].map(({ name, wind }) => [name, wind])),
+  [teaSteam.name]: teaSteam.wind,
 };
 
 /*
@@ -187,7 +170,7 @@ const heroClass = [
   // The sides may grow a little more, to fill the height on 16:10 screens.
   "wide:[--side-u:min(100vw/860,100svh/462)]",
   // Hidden until the load sequence takes over, so the finished art never flashes first.
-  "motion-safe:data-[intro=pending]:[&_:is([data-art],nav,h1)]:opacity-0",
+  "motion-safe:data-[intro=pending]:[&_:is([data-art],[data-hero-cta],nav,h1)]:opacity-0",
 ].join(" ");
 
 const sideClusterClass =
@@ -209,22 +192,32 @@ const backgroundClass =
 
 // On wide screens the title stays centred at the same relative height as in the frame.
 const titleClass = [
-  "absolute top-[6.5rem] left-1/2 z-3 w-[min(96vw,70svh)] [translate:-50%_0]",
-  "wide:top-[calc(44%-var(--center-u)*107)] wide:left-[calc(50%-var(--center-u)*208)]",
-  "wide:w-[calc(var(--center-u)*427)] wide:[translate:none]",
+  "absolute top-[6.5rem] left-1/2 z-3 flex w-[min(86vw,58svh)] flex-col items-center gap-[clamp(0.45rem,calc(var(--center-u)*8),1rem)] [translate:-50%_0]",
+  "wide:top-[calc(42%-var(--center-u)*100)] wide:left-[calc(50%-var(--center-u)*195)]",
+  "wide:w-[calc(var(--center-u)*390)] wide:[translate:none]",
 ].join(" ");
 
 const titleArtClass =
-  "relative [translate:calc(var(--px,0)*var(--center-u)*6)_calc(var(--py,0)*var(--center-u)*4)]";
+  "relative w-full [translate:calc(var(--px,0)*var(--center-u)*6)_calc(var(--py,0)*var(--center-u)*4)] transition-[scale,filter] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-[1.03] hover:brightness-105 active:scale-[0.97] active:duration-100 motion-reduce:transition-none";
+
+/* Authentic scalloped double-gold plaque derived from Figma node 552:22 (24-red-gold-navigation-plaque). */
+const ctaWrapClass =
+  "group relative mt-[clamp(0.4rem,calc(var(--center-u)*6),0.9rem)] flex w-full justify-center [translate:calc(var(--px,0)*var(--center-u)*6)_calc(var(--py,0)*var(--center-u)*4)] drop-shadow-[0_6px_16px_rgba(24,2,6,0.48)] transition-[transform,filter] duration-250 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-1 hover:scale-[1.05] hover:drop-shadow-[0_10px_24px_rgba(243,203,104,0.42)] active:translate-y-0.5 active:scale-[0.94] active:duration-100 motion-reduce:transition-none";
+
+const ctaButtonClass =
+  "relative flex items-center justify-center w-[54%] max-w-[18.5rem] min-w-[10.5rem] aspect-[1045/275] [container-type:inline-size] select-none";
+
+const ctaLabelClass =
+  "relative z-10 whitespace-nowrap font-serif font-bold leading-none tracking-[0.02em] text-[#5c1419] transition-transform duration-200 group-hover:scale-[1.04] group-active:scale-[0.97]";
 
 const units = (value: number) => `calc(var(--u) * ${value.toFixed(1)})`;
 
 const titleImage = {
-  src: "/images/hero/hero-text.png",
-  width: 1774,
-  height: 887,
+  src: "/images/hero/nitrutsav-title.svg",
+  width: 947,
+  height: 468,
   priority: true,
-  sizes: "(min-aspect-ratio: 3/2) 46vw, 96vw",
+  sizes: "(min-aspect-ratio: 3/2) 44vw, 92vw",
 };
 
 function ArtLayer({ art, originX }: { art: Art; originX: number }) {
@@ -270,7 +263,7 @@ export function HeroSection() {
   return (
     <ParallaxSection id="home" className={heroClass} data-intro="pending">
       <noscript>
-        <style>{"#home [data-art], #home nav, #home h1 { opacity: 1 !important }"}</style>
+        <style>{"#home [data-art], #home [data-hero-cta], #home .navbar, #home nav, #home h1 { opacity: 1 !important }"}</style>
       </noscript>
       <Image src="/images/hero/bg.png" alt="" fill priority sizes="100vw" data-wind="background" className={backgroundClass} />
 
@@ -284,24 +277,69 @@ export function HeroSection() {
         </div>
       ))}
 
-      {/* The banner is a CSS stand-in: there is no banner image among the assets. */}
-      <SiteNav page="home" />
-
-      <h1 className={titleClass}>
-        <div data-wind="title" className={titleArtClass}>
-          <Image {...titleImage} alt="Nitrutsav" className="h-auto w-full" style={{ clipPath: TITLE_CLIP }} />
-          {titlePendants.map(({ name, clip }) => (
+      <div className={titleClass}>
+        <h1 className="w-full">
+          <div data-wind="title" className={titleArtClass}>
             <Image
-              key={name}
               {...titleImage}
-              alt=""
-              data-wind={name}
-              className="absolute inset-0 h-full w-full"
-              style={{ clipPath: clip }}
+              alt="Nitrutsav 2027 — NIT Rourkela"
+              className="h-auto w-full drop-shadow-[0_10px_22px_rgba(24,2,6,0.45)]"
             />
-          ))}
+          </div>
+        </h1>
+
+        <div data-hero-cta="" className={ctaWrapClass}>
+          {REGISTER_URL ? (
+            <Link
+              href={REGISTER_URL}
+              className={`${ctaButtonClass} transition-transform duration-200 hover:-translate-y-0.5 hover:brightness-105 focus-visible:outline-2 focus-visible:outline-[#f3cb68] focus-visible:outline-offset-2 motion-reduce:transition-none`}
+            >
+              <Image
+                src="/images/hero/cta-plaque.webp"
+                alt=""
+                fill
+                priority
+                sizes="(min-aspect-ratio: 3/2) 22vw, 46vw"
+                className="pointer-events-none object-contain transition-[filter] duration-200 group-hover:brightness-105"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-[9%] inset-y-[12%] z-10 overflow-hidden rounded-full motion-reduce:hidden"
+              >
+                <span className="block h-full w-full -translate-x-full bg-gradient-to-r from-transparent via-white/50 to-transparent transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-full" />
+              </span>
+              <span className={ctaLabelClass} style={{ fontSize: "10.5cqw" }}>
+                {CTA_LABEL}
+              </span>
+            </Link>
+          ) : (
+            <button
+              type="button"
+              disabled
+              aria-label="Registration coming soon"
+              className={`${ctaButtonClass} cursor-default`}
+            >
+              <Image
+                src="/images/hero/cta-plaque.webp"
+                alt=""
+                fill
+                priority
+                sizes="(min-aspect-ratio: 3/2) 22vw, 46vw"
+                className="pointer-events-none object-contain transition-[filter] duration-200 group-hover:brightness-105"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-[9%] inset-y-[12%] z-10 overflow-hidden rounded-full motion-reduce:hidden"
+              >
+                <span className="block h-full w-full -translate-x-full bg-gradient-to-r from-transparent via-white/50 to-transparent transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-full" />
+              </span>
+              <span className={ctaLabelClass} style={{ fontSize: "10.5cqw" }}>
+                {CTA_LABEL}
+              </span>
+            </button>
+          )}
         </div>
-      </h1>
+      </div>
 
       <WindField bodies={windBodies} />
     </ParallaxSection>

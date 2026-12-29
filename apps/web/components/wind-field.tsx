@@ -82,9 +82,11 @@ export function WindField({ bodies }: { bodies: Record<string, WindBody> }) {
       frame = 0;
     };
 
-    /** Runs only when it can be seen, is wanted, and the load sequence is over. */
+    /** Runs only when it can be seen, is wanted, the navbar is hidden, and the load sequence is over. */
     const update = () => {
-      const run = onScreen && !reduced.matches && section.dataset.intro === "done";
+      const navbarVisible = document.documentElement.dataset.navbarVisible === "true";
+      const run =
+        onScreen && !reduced.matches && !navbarVisible && section.dataset.intro === "done";
       if (run && !frame) {
         measure();
         last = performance.now();
@@ -112,8 +114,10 @@ export function WindField({ bodies }: { bodies: Record<string, WindBody> }) {
       { rootMargin: "-1px" },
     );
     const intro = new MutationObserver(update);
+    const navObserver = new MutationObserver(update);
     visibility.observe(section);
     intro.observe(section, { attributeFilter: ["data-intro"] });
+    navObserver.observe(document.documentElement, { attributeFilter: ["data-navbar-visible"] });
     reduced.addEventListener("change", update);
     window.addEventListener("resize", measure);
     update();
@@ -122,6 +126,7 @@ export function WindField({ bodies }: { bodies: Record<string, WindBody> }) {
       stop();
       visibility.disconnect();
       intro.disconnect();
+      navObserver.disconnect();
       reduced.removeEventListener("change", update);
       window.removeEventListener("resize", measure);
       for (const { element } of blown) {

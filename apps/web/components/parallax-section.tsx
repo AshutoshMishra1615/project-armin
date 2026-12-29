@@ -52,6 +52,7 @@ export function ParallaxSection(props: ComponentPropsWithoutRef<"section">) {
 
     const onMove = (event: PointerEvent) => {
       if (!enabled.matches || event.pointerType === "touch") return;
+      if (document.documentElement.dataset.navbarVisible === "true") return;
       // The load sequence owns the layers until it has finished.
       if (section.dataset.intro && section.dataset.intro !== "done") return;
       const box = section.getBoundingClientRect();
@@ -60,7 +61,10 @@ export function ParallaxSection(props: ComponentPropsWithoutRef<"section">) {
         ((event.clientY - box.top) / box.height) * 2 - 1,
       );
     };
-    const onLeave = () => moveTo(0, 0);
+    const onLeave = () => {
+      if (document.documentElement.dataset.navbarVisible === "true") return;
+      moveTo(0, 0);
+    };
     const onPreferenceChange = () => {
       if (enabled.matches) return;
       cancelAnimationFrame(frame);
