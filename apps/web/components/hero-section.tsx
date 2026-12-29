@@ -193,8 +193,7 @@ const backgroundClass =
 // On wide screens the title stays centred at the same relative height as in the frame.
 const titleClass = [
   "absolute top-[6.5rem] left-1/2 z-3 flex w-[min(86vw,58svh)] flex-col items-center gap-[clamp(0.45rem,calc(var(--center-u)*8),1rem)] [translate:-50%_0]",
-  "wide:top-[calc(42%-var(--center-u)*100)] wide:left-[calc(50%-var(--center-u)*195)]",
-  "wide:w-[calc(var(--center-u)*390)] wide:[translate:none]",
+  "wide:top-[44%] wide:left-1/2 wide:w-[calc(var(--center-u)*390)] wide:[translate:-50%_-50%]",
 ].join(" ");
 
 const titleArtClass =
@@ -213,7 +212,7 @@ const ctaLabelClass =
 const units = (value: number) => `calc(var(--u) * ${value.toFixed(1)})`;
 
 const titleImage = {
-  src: "/images/hero/nitrutsav-title.svg",
+  src: "/images/hero/nitrutsav-title.png",
   width: 947,
   height: 468,
   priority: true,

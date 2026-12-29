@@ -140,7 +140,7 @@
   margin: 8px 0;
   overflow: clip;
   container-type: size;
-  animation: stage-in 450ms ease-out;
+  opacity: 1;
 }
 
 @keyframes stage-in {

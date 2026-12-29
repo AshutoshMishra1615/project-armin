@@ -38,7 +38,7 @@ export const PosterCard = memo(function PosterCard({
     >
       <div className={styles.posterMeta}>
         <span className={styles.posterLabel}>{event.label}</span>
-        <span className={styles.posterTime}>{event.time}</span>
+        {event.time && <span className={styles.posterTime}>{event.time}</span>}
       </div>
       {event.artwork && (
         <span
